@@ -1,3 +1,4 @@
+import{canonicalHomeURL,cleanHomeLocation}from'./shared/home-url.ts';
 import{SystemThread}from'./components/SystemMessages.tsx';
 import{BugReportButton}from'./components/BugReportButton.tsx';
 import{ChannelDirectory}from'./components/ChannelDirectory.tsx';
@@ -26,9 +27,10 @@ type Video=ListCard|PublicCard;
 // Clear legacy account-private browser records on explicit sign-out.
 // Removed only on explicit logout or when the scope record is reset, never on restore.
 const clearLegacyPersonal=(owner:string|null)=>{try{for(const k of Object.keys(localStorage))if(owner===null?k.startsWith('yp-'):k.startsWith(`yp-${owner}-`))localStorage.removeItem(k)}catch{}};
+cleanHomeLocation(window);addEventListener('hashchange',()=>cleanHomeLocation(window));addEventListener('popstate',()=>cleanHomeLocation(window));
 let authStartup:unknown=null;
 const authSession=(()=>{const make=()=>new BrowserSession({storage:localStorage,flowStorage:sessionStorage,crypto,clock:()=>Date.now(),...authConfig((import.meta as unknown as{env?:Record<string,string|boolean|undefined>}).env??{},location),clearPrivate:()=>{}});try{return make()}catch(e){authStartup=e;if((e as{kind?:string}).kind==='protocol'){try{for(const k of Object.keys(localStorage))if(k.startsWith('yp.auth.scope.v1:'))localStorage.removeItem(k);clearLegacyPersonal(null);return make()}catch(again){authStartup=again}}return null}})();
-const browserNav={get href(){return location.href},get hash(){return location.hash},replace:(clean:string)=>history.replaceState(null,'',clean),assign:(target:string)=>{const a=document.createElement('a');a.href=target;a.referrerPolicy='origin';document.body.appendChild(a);a.click();a.remove()}};// Broker navigations send only our origin as Referer (site default is no-referrer) so the API page can recognise its own site.
+const browserNav={get href(){return location.href},get hash(){return location.hash},replace:(clean:string)=>history.replaceState(null,'',canonicalHomeURL(new URL(clean,location.href).href)),assign:(target:string)=>{const a=document.createElement('a');a.href=target;a.referrerPolicy='origin';document.body.appendChild(a);a.click();a.remove()}};// Broker navigations send only our origin as Referer (site default is no-referrer) so the API page can recognise its own site.
 let authBoot:Promise<AuthView>|null=null;
 // Own lists require a live account; guests can browse the public catalog.
 const apiClient=(()=>{try{if(!authSession)return null;const cfg=authConfig((import.meta as unknown as{env?:Record<string,string|boolean|undefined>}).env??{},location);const session=authSession;return new ApiClient({baseUrl:cfg.apiOrigin,session:()=>session.businessScope()})}catch{return null}})();
