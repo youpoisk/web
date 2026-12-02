@@ -13,3 +13,4 @@
 .theme-toggle:focus-visible{outline:3px solid #1da1f2;outline-offset:3px}
 @media(max-width:640px){.topbar .theme-toggle{width:34px;height:34px;padding:6px}}
 :root[data-theme="dark"] .footer-company{color:#f7cac9!important}
+:root[data-theme="dark"]{--bg-f8fbfd:#101c29}

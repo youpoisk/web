@@ -186,3 +186,14 @@ footer .footer-contact{display:flex;align-items:center;gap:10px;flex-wrap:wrap}f
 .avatar-status-pending{background:var(--bg-eef4f8,#eef4f8);color:var(--fg-8fa4b3,#8fa4b3)}.user-name-pending{color:var(--fg-8fa4b3,#8fa4b3);font-weight:400}
 
 .session-restore-notice{position:sticky;top:0;z-index:100;background:var(--bg-fff7e8,#fff7e8);border:1px solid var(--border-ead5ad,#ead5ad);padding:16px 24px;display:flex;align-items:center;justify-content:center;gap:20px}.session-restore-notice p{margin:0}.session-restore-notice button{flex-shrink:0}
+/* Own video review: a single editor instead of duplicate saved text and draft. */
+.video-review-editor{padding:26px;border-radius:18px}
+.review-editor-heading{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.review-editor-icon{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:14px;background:var(--bg-e8f5fe,#e8f5fe);color:#1da1f2}
+.review-editor-heading h2{margin:0 0 6px;font-size:21px;letter-spacing:-.5px}.review-editor-heading p{margin:0;font-size:12px;color:var(--muted,#657786)}
+.review-editor-badge{margin-left:auto;padding:6px 10px;border:1px solid var(--line);border-radius:20px;font-size:10px;color:var(--muted,#657786)}
+.review-editor-label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:12px;font-weight:600}.review-editor-count{font-size:11px;color:var(--muted,#657786);font-weight:400;white-space:nowrap}.review-editor-count.over-limit{color:var(--fg-c4302b,#c4302b)}
+.video-review-editor .review-editor-input{display:block;min-height:180px;margin:0;padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg-f8fbfd,#f8fbfd);color:inherit;font-size:14px;line-height:1.8;resize:vertical;overflow-wrap:anywhere}
+.review-editor-input:focus{outline:2px solid #1da1f233;outline-offset:2px}.review-editor-hint{margin:10px 0 0;font-size:11px;color:var(--muted,#657786);line-height:1.6}
+.review-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}.review-editor-state{font-size:11px;color:var(--muted,#657786)}.review-editor-footer .actions{margin:0;gap:10px;flex-wrap:wrap}.review-editor-message{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg-e8f5fe,#e8f5fe);font-size:12px;line-height:1.7}
+@media(max-width:560px){.video-review-editor{padding:20px}.review-editor-heading{gap:10px;margin-bottom:20px}.review-editor-heading h2{font-size:19px}.review-editor-badge{margin-left:56px}.review-editor-footer{align-items:stretch}.review-editor-footer .actions{width:100%}.review-editor-footer .primary{flex:1}.video-review-editor .review-editor-input{min-height:180px;padding:14px}}
