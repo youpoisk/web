@@ -208,3 +208,12 @@ footer .footer-contact{font-size:calc(1em + 1px)}
 .review-editor-badge.is-changed{background:var(--bg-e8f5fe,#e8f5fe);color:var(--fg-168bd0,#168bd0)}
 .channel-reviews{display:grid;gap:20px;min-width:0}.channel-reviews .panel{margin:0}.channel-review-list{border-radius:18px;padding:24px}.channel-review-list>h3{margin:0 0 18px}.channel-review-list>.muted:last-child{margin:0}.channel-review-list .feed-contribution{padding:18px 0;border-top:1px solid var(--line)}
 @media(max-width:560px){.channel-review-list{padding:20px}}
+/* Shared compact staff menu, independent of the surrounding page or tab. */
+.moderation-actions-menu{display:inline-block;position:relative;flex:0 0 auto;align-self:center}
+.moderation-actions-menu>.moderation-actions-trigger{display:flex;align-items:center;justify-content:center;list-style:none;width:40px;height:40px;min-width:40px;padding:0;border-radius:50%;cursor:pointer;color:var(--muted,#657786)}
+.moderation-actions-trigger::-webkit-details-marker{display:none}.moderation-actions-trigger::marker{content:''}
+.moderation-actions-menu[open]>.moderation-actions-trigger{background:var(--bg-e8f5fe,#e8f5fe);color:#1da1f2}
+.moderation-actions-trigger:focus-visible{outline:3px solid #1da1f2;outline-offset:3px}
+.moderation-actions-popover{position:absolute;right:0;top:calc(100% + 8px);z-index:45;width:200px;max-width:calc(100vw - 32px);padding:6px;background:var(--bg-ffffff,#fff);border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 36px #0003}
+.moderation-actions-popover>button{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:8px;background:transparent;color:var(--fg-a15a61,#a15a61);font-size:12px;text-align:left}
+.moderation-actions-popover>button:hover,.moderation-actions-popover>button:focus-visible{background:var(--bg-f5f8fa,#f5f8fa)}
