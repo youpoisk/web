@@ -14,3 +14,4 @@
 @media(max-width:640px){.topbar .theme-toggle{width:34px;height:34px;padding:6px}}
 :root[data-theme="dark"] .footer-company{color:#f7cac9!important}
 :root[data-theme="dark"]{--bg-f8fbfd:#101c29}
+:root[data-theme="dark"] .review-editor-badge.is-published{background:#183b2b;color:#9de0b3;border-color:#326447}

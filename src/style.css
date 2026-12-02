@@ -197,3 +197,14 @@ footer .footer-contact{display:flex;align-items:center;gap:10px;flex-wrap:wrap}f
 .review-editor-input:focus{outline:2px solid #1da1f233;outline-offset:2px}.review-editor-hint{margin:10px 0 0;font-size:11px;color:var(--muted,#657786);line-height:1.6}
 .review-editor-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}.review-editor-state{font-size:11px;color:var(--muted,#657786)}.review-editor-footer .actions{margin:0;gap:10px;flex-wrap:wrap}.review-editor-message{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg-e8f5fe,#e8f5fe);font-size:12px;line-height:1.7}
 @media(max-width:560px){.video-review-editor{padding:20px}.review-editor-heading{gap:10px;margin-bottom:20px}.review-editor-heading h2{font-size:19px}.review-editor-badge{margin-left:56px}.review-editor-footer{align-items:stretch}.review-editor-footer .actions{width:100%}.review-editor-footer .primary{flex:1}.video-review-editor .review-editor-input{min-height:180px;padding:14px}}
+/* Header wordmark uses the footer typography, with plain text o letters. */
+.header-brand .header-wordmark{display:block;font-family:'Manrope',sans-serif;font-size:29px;font-weight:800;letter-spacing:-1.6px;color:var(--fg-14171a,#14171a);white-space:nowrap;line-height:1.15}
+.header-brand .header-wordmark>span{color:var(--orange)}
+@media(max-width:800px){.header-brand .header-wordmark{font-size:25px}}
+@media(max-width:560px){.header-brand .header-wordmark{font-size:19px;letter-spacing:-1px}}
+footer .footer-contact{font-size:calc(1em + 1px)}
+.review-editor-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font-size:11px;font-weight:700;line-height:1.2}
+.review-editor-badge.is-published{background:#e5f6ed;border-color:#addbc0;color:#16653c}
+.review-editor-badge.is-changed{background:var(--bg-e8f5fe,#e8f5fe);color:var(--fg-168bd0,#168bd0)}
+.channel-reviews{display:grid;gap:20px;min-width:0}.channel-reviews .panel{margin:0}.channel-review-list{border-radius:18px;padding:24px}.channel-review-list>h3{margin:0 0 18px}.channel-review-list>.muted:last-child{margin:0}.channel-review-list .feed-contribution{padding:18px 0;border-top:1px solid var(--line)}
+@media(max-width:560px){.channel-review-list{padding:20px}}
