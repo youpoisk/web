@@ -40,9 +40,9 @@ export function UserMarksList({ client, userId, own, hidden = false }: { client:
     {error && <p className="notice" role="alert">Не удалось загрузить отметки. <button className="text-button" onClick={() => void load(failedAfter)}>Повторить</button></p>}
     {!loading && !error && !items.length && !next && <p className="notice">{own ? 'Вы ещё не отмечали видео как «Просмотрено» или «Неинтересно».' : hidden ? 'Пользователь скрыл свои отметки от вас.' : 'Нет отметок, которые вам видны.'}</p>}
     <div className="recommendation-list">{items.map(it => <article className="panel recommendation" key={it.video.id}>
-      <a className="recommendation-poster" href={`#/video/${it.video.youtube_video_id}`}><img src={it.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
+      <a className="recommendation-poster" href={`?video=${it.video.youtube_video_id}`}><img src={it.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
       <div>
-        <a className="card-title" href={`#/video/${it.video.youtube_video_id}`}>{it.video.title ?? 'Название пока неизвестно'}</a>
+        <a className="card-title" href={`?video=${it.video.youtube_video_id}`}>{it.video.title ?? 'Название пока неизвестно'}</a>
         {it.video.channel && <p className="small muted">{it.video.channel.name ?? 'Канал без названия'}</p>}
         <p className="small"><span className={`mark-badge mark-${it.mark}`}>{it.mark === 'watched' ? <Eye size={13} aria-hidden="true"/> : <MinusCircle size={13} aria-hidden="true"/>}{MARK_LABELS[it.mark]}</span>{' '}<span className="muted">{new Date(it.marked_at).toLocaleDateString('ru-RU')}</span></p>
       </div>

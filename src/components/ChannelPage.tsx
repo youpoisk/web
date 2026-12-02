@@ -92,7 +92,7 @@ export function ChannelPage({ publicClient, client, writer, channelId,ownerId=nu
       <ChannelVideos key={channelId} client={publicClient} channelId={channelId}/>
       {(card.identity_verified||!client)&&<ChannelReviews key={channelId} client={client} channelId={channelId} ownerId={ownerId}/>}
     </>}
-    <div className="actions channel-page-actions"><button className="secondary" disabled={loading || saving} onClick={() => { if (busy.current || loading) return; setMessage(''); void refresh(); }}>Обновить данные</button><a className="secondary" href="#/">Вернуться к видео</a></div>
+    <div className="actions channel-page-actions"><button className="secondary" disabled={loading || saving} onClick={() => { if (busy.current || loading) return; setMessage(''); void refresh(); }}>Обновить данные</button><a className="secondary" href="./">Вернуться к видео</a></div>
     {message && <p role="status">{message}</p>}
   </section>;
 }

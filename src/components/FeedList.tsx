@@ -55,9 +55,9 @@ export function FeedList({ client }: { client: Pick<ApiClient, 'request'> }) {
     {error && <p className="notice" role="status">Не удалось загрузить рекомендации. <button className="text-button" disabled={loading} onClick={() => read(failedAfter)}>Повторить</button></p>}
     {!loading && !error && items.length === 0 && <p className="notice">У друзей и авторов, на которых вы подписаны, пока нет доступных оценок и рецензий.</p>}
     {groups.map(group => <article className="panel feed-post recommendation" key={grouped ? 'video:'+group.video.id : 'author:'+group.items[0].user.id+':'+group.video.id}>
-      <a className="recommendation-poster" href={`#/video/${group.video.youtube_video_id}`}><img src={group.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
+      <a className="recommendation-poster" href={`?video=${group.video.youtube_video_id}`}><img src={group.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
       <div>
-        <a className="card-title" href={`#/video/${group.video.youtube_video_id}`}>{group.video.title ?? 'Название пока неизвестно'}</a>
+        <a className="card-title" href={`?video=${group.video.youtube_video_id}`}>{group.video.title ?? 'Название пока неизвестно'}</a>
         {group.video.channel && <p className="small muted">{group.video.channel.name ?? 'Канал без названия'}</p>}
         {grouped && <p className="small muted">Показано авторов: {group.items.length}</p>}
         {group.items.map(it => <FeedAuthor key={it.user.id} item={it} client={client}/>)}

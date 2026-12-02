@@ -1,0 +1,7 @@
+# Search engines read /robots.txt at the host root. This project copy is documentation;
+# publish the matching file in youpoisk/youpoisk.github.io as well.
+User-agent: *
+Allow: /web/
+Disallow: /ap
+Disallow: /web/ap
+Sitemap: https://youpoisk.github.io/web/sitemap.xml

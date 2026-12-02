@@ -89,9 +89,9 @@ export function UserProfilePage({ client, userId, embedded=false, filter='all' }
     {error && <p className="notice" role="status">{error} {error.startsWith('Не удалось') && <button className="text-button" onClick={() => void loadPage(failedAfter)}>Повторить</button>}</p>}
     {!loading && !error && profile && visible.length === 0 && !next && <p className="notice">{embedded?(filter==='ratings'?'Вы ещё не оценивали видео.':filter==='reviews'?'Вы ещё не написали рецензий.':'Пока нет оценок и рецензий.'):'Пока нет оценок и рецензий, которые вам видны.'}</p>}
     <div className="recommendation-list">{visible.map(it => <article className="panel recommendation" key={it.video.id}>
-      <a className="recommendation-poster" href={`#/video/${it.video.youtube_video_id}`}><img src={it.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
+      <a className="recommendation-poster" href={`?video=${it.video.youtube_video_id}`}><img src={it.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
       <div>
-        <a className="card-title" href={`#/video/${it.video.youtube_video_id}`}>{it.video.title ?? 'Название пока неизвестно'}</a>
+        <a className="card-title" href={`?video=${it.video.youtube_video_id}`}>{it.video.title ?? 'Название пока неизвестно'}</a>
         {it.video.channel && <p className="small muted">{it.video.channel.name ?? 'Канал без названия'}</p>}
         <p className="small">{it.mark && <><span className={`mark-badge mark-${it.mark}`}>{MARK_LABELS[it.mark]}</span>{' '}</>}{it.rating !== null && <><span className="muted">Оценка{name&&<> <UserName client={client} userId={userId} name={name}/></>}: </span><b className="friend-score"><span className="rating-value">{it.rating}</span>/10</b></>}{it.rating !== null && ' · '}<span className="muted">{new Date(it.changed_at).toLocaleDateString('ru-RU')}</span></p>
         {it.review !== null && <p className="own-review-text"><ReviewText client={client} userId={userId} text={it.review}/></p>}

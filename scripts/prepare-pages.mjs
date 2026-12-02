@@ -7,3 +7,5 @@ const html=await readFile(file,'utf8');
 await writeFile(file,html.replaceAll('href="/"','href="'+base+'"').replaceAll('href="/#/login"','href="'+base+'#/login"'));
 await writeFile(new URL('../dist/.nojekyll',import.meta.url),'');
 console.log('Pages artifact prepared for '+base);
+
+await import('./build-sitemap.mjs').then(async({sitemap})=>{const result=await sitemap(process.env.VITE_API_ORIGIN||'');await writeFile(new URL('../dist/sitemap.xml',import.meta.url),result.xml);console.log('Sitemap: '+result.count+' public URLs; catalog '+(result.complete?'complete':'partially unavailable'));});

@@ -149,7 +149,7 @@ export function ChatThread({ client, userId }: { client: Pick<ApiClient, 'reques
       {items.map(m => <li className={`message${m.mine ? ' mine' : ''}`} key={m.seq}>
         <span className="sr-only">{m.mine?'Вы':<UserName client={client} userId={userId} name={title}/>}:</span>
         {m.body && <p><bdi dir="auto">{m.body}</bdi></p>}
-        {m.video && <a href={`#/video/${m.video.youtube_video_id}`}>▶ <bdi dir="auto">{m.video.title ?? m.video.youtube_video_id}</bdi></a>}
+        {m.video && <a href={`?video=${m.video.youtube_video_id}`}>▶ <bdi dir="auto">{m.video.title ?? m.video.youtube_video_id}</bdi></a>}
         {!m.mine && <ReportButton client={client} kind="message" targetId={m.id}/>}
         <span className="small muted">{when(m.created_at)}{m === lastMine && otherRead >= m.seq ? ' · прочитано' : ''}</span>
       </li>)}
