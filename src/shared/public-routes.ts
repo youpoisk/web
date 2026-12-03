@@ -1,17 +1,17 @@
 const video = /^[A-Za-z0-9_-]{11}$/;
 const channel = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-export function publicRoute(route: string): boolean {return route==='/'||route==='/channels'||/^\/video\//.test(route)&&video.test(route.slice(7))||/^\/channel\//.test(route)&&channel.test(route.slice(9));}
+export function publicRoute(route: string): boolean {return route==='/'||route==='/channels'||route==='/authors'||/^\/video\//.test(route)&&video.test(route.slice(7))||/^\/channel\//.test(route)&&channel.test(route.slice(9));}
 export function readRoute(href: string): string {
  const u=new URL(href);if(u.hash.startsWith('#/'))return (u.hash.slice(1)||'/').replace(/^\/library$/,'/watchlist');
  const v=u.searchParams.get('video'),c=u.searchParams.get('channel');
  if(v!==null)return video.test(v)?'/video/'+v:'/not-found';
  if(c!==null)return channel.test(c)?'/channel/'+c:'/not-found';
- if(u.searchParams.has('page'))return u.searchParams.get('page')==='channels'?'/channels':'/not-found';
+ if(u.searchParams.has('page'))return ['channels','authors'].includes(u.searchParams.get('page')??'')?'/'+u.searchParams.get('page'):'/not-found';
  return '/';
 }
 /** Query routes resolve to the existing Pages index with HTTP 200, even on reload. */
 export function routeHref(route: string): string {
- if(route==='/')return './';if(route==='/channels')return '?page=channels';
+ if(route==='/')return './';if(route==='/channels')return '?page=channels';if(route==='/authors')return '?page=authors';
  if(publicRoute(route))return route.startsWith('/video/')?'?video='+route.slice(7):'?channel='+route.slice(9);
  return '#'+route;
 }

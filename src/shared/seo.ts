@@ -6,6 +6,7 @@ export function pageSEO(route:string,data?:{title?:string|null;name?:string|null
  if(!publicRoute(route))return {...base,title:'Страница YouPoisk',description:'Личный раздел YouPoisk.'};
  const canonical=new URL(routeHref(route),SITE_URL).href;
  if(route==='/')return {...base,canonical,index:true,schema:{'@context':'https://schema.org','@type':'WebSite',name:'YouPoisk',url:SITE_URL,inLanguage:'ru'}};
+ if(route==='/authors')return {...base,title:'Авторы — YouPoisk',canonical,index:true};
  if(route==='/channels')return {...base,title:'Каналы YouTube с оценками и рецензиями — YouPoisk',description:'Каналы, чьи видео оценивают и обсуждают пользователи YouPoisk.',canonical,index:true,schema:{'@context':'https://schema.org','@type':'CollectionPage',name:'Каналы YouTube',url:canonical}};
  if(!data)return {...base,title:'Страница недоступна — YouPoisk'};
  const label=(route.startsWith('/video/')?data.title:data.name)?.trim();

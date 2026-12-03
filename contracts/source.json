@@ -1,7 +1,7 @@
 {
   "repository": "youpoisk-backend",
-  "commit": "b0f50e7d31c0006dff48946737ad84cdb5081419",
+  "commit": "ad409038ef9a8a1c0e10f3ead74b2183acfbe09a",
   "path": "api/openapi.json",
-  "sha256": "b6176ace15374b83f9862c248886c22a8e007155e60fd1103e2c9b6ca6c6da70",
+  "sha256": "6f85a595c21ef146007f85f45f3d33f43b113d91f8848965d0f802ca6ef49109",
   "generator": "openapi-typescript@7.13.0"
 }

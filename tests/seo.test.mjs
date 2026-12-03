@@ -4,7 +4,7 @@ import {pageSEO} from '../src/shared/seo.ts';
 import {sitemap} from '../scripts/build-sitemap.mjs';
 const base='https://youpoisk.github.io/web/';const id='12345678-1234-4321-8123-123456789012';
 test('public routes resolve directly; old fragments and private navigation stay compatible',()=>{
- for(const route of ['/','/channels','/video/abcdefghijk','/channel/'+id]){assert.equal(publicRoute(route),true);assert.equal(readRoute(new URL(routeHref(route),base).href),route);assert.equal(readRoute(base+'#'+route),route)}
+ for(const route of ['/','/channels','/authors','/video/abcdefghijk','/channel/'+id]){assert.equal(publicRoute(route),true);assert.equal(readRoute(new URL(routeHref(route),base).href),route);assert.equal(readRoute(base+'#'+route),route)}
  for(const path of ['/profile','/messages','/user/'+id,'/settings','/ap'])assert.equal(publicRoute(path),false);
  assert.equal(readRoute(base+'?video=bad'),'/not-found');assert.equal(readRoute(base+'?page=secret'),'/not-found');
  assert.equal(readRoute(base+'?video=abcdefghijk#/settings'),'/settings');

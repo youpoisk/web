@@ -217,3 +217,5 @@ footer .footer-contact{font-size:calc(1em + 1px)}
 .moderation-actions-popover{position:absolute;right:0;top:calc(100% + 8px);z-index:45;width:200px;max-width:calc(100vw - 32px);padding:6px;background:var(--bg-ffffff,#fff);border:1px solid var(--line);border-radius:13px;box-shadow:0 12px 36px #0003}
 .moderation-actions-popover>button{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border-radius:8px;background:transparent;color:var(--fg-a15a61,#a15a61);font-size:12px;text-align:left}
 .moderation-actions-popover>button:hover,.moderation-actions-popover>button:focus-visible{background:var(--bg-f5f8fa,#f5f8fa)}
+
+.author-search{display:flex;gap:12px;margin-bottom:28px;max-width:600px}.author-search input{min-width:0;flex:1}
