@@ -68,6 +68,9 @@ footer .company{font-size:21px}footer .mail{font-size:14px;gap:20px}footer a:hov
 @media(max-width:760px){.feed-heading{margin-top:20px}.feed-heading h1{font-size:29px}.post-video h2{font-size:20px}.social-post{padding:22px 0}.feed-empty{padding:24px 20px}.feed-empty h2{font-size:24px}.prototype-bar select{font-size:13px}.prototype-note{font-size:12px}}
 
 .feed-toolbar[hidden],.prototype-note[hidden],#privacy-toggle[hidden]{display:none}
+
+/* Footer reaches the viewport edge on short pages and follows long content. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}body>header,body>footer{flex-shrink:0}body>.page-layout{flex:1 0 auto;width:100%}body>footer.wrap{margin-bottom:0}
 </style></head><body><header><div class="wrap bar"><a class="brand" href="#" aria-label="YouPoisk"><span class="rhino"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" role="img" aria-label="Носорог YouPoisk">
   <rect width="96" height="64" rx="16" fill="#1da1f2"/>
   <g fill="#fff">
