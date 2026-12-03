@@ -41,6 +41,9 @@ footer.wrap{max-width:none;width:100%;margin:44px 0 0;padding:32px max(24px,calc
 footer .company{font-size:21px}footer .mail{font-size:14px;gap:20px}footer a:hover{color:#9bdcff}
 @media(max-width:1100px){.page-layout{grid-template-columns:240px minmax(0,1fr);gap:24px;padding-left:20px;padding-right:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar.wrap{padding-left:24px;padding-right:24px}}
 @media(max-width:760px){.page-layout{display:flex;flex-direction:column;gap:0;padding:20px 20px 0}.nav-column{width:100%}.nav-sticky{position:static;gap:12px;padding-bottom:10px}.left-controls{order:0;flex-direction:row}.side-menu{order:1;width:100%;max-width:none;max-height:none}.page-layout>main.wrap{padding:0}.grid{grid-template-columns:1fr}footer.wrap{margin-top:28px;padding:28px 20px!important}.bar.wrap{padding-left:20px;padding-right:20px}}
+
+/* Keep the controls anchored even when the menu is hidden. */
+@media(min-width:761px){.nav-sticky{height:min(740px,calc(100dvh - 40px));top:max(20px,calc(100dvh - 764px))}.left-controls{margin-top:auto;flex-shrink:0}.side-menu{flex:0 1 auto;min-height:0;max-height:calc(100% - 136px)}}
 </style></head><body><header><div class="wrap bar"><a class="brand" href="#" aria-label="YouPoisk"><span class="rhino"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64" role="img" aria-label="Носорог YouPoisk">
   <rect width="96" height="64" rx="16" fill="#1da1f2"/>
   <g fill="#fff">
