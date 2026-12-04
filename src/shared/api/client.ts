@@ -177,6 +177,11 @@ export class ApiClient {
         [...url.searchParams.keys()].length !== 1 || !/^[A-Za-z0-9_.-]{1,8192}$/.test(url.searchParams.get('token') ?? '')) throw new ApiError('protocol');
     return url.href;
   }
+  /** Public author images recheck directory eligibility and never use session tokens. */
+  publicAuthorAvatarURL(userId: string): string {
+    if (!UUID.test(userId)) throw new ApiError('invalid_input');
+    return this.#origin + `/v1/authors/${userId}/avatar`;
+  }
   async request<K extends Operation>(operation: K, options: RequestOptions<K>): Promise<ResponseBody<K>> {
     if (!Object.hasOwn(schemas.contract, operation)) throw new ApiError('invalid_input');
     const entry = schemas.contract[operation];

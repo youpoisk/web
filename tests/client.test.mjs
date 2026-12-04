@@ -192,3 +192,9 @@ test('avatar links stay on the trusted image endpoint and hide absent images', a
 });
 
 test('avatar scope changes with account epoch and malformed links/status fail closed',async()=>{let scope=signed;const c=client(async()=>json({}),()=>scope);assert.equal(c.avatarScope,'authenticated:'+JSON.stringify([signed.owner,signed.epoch]));scope={state:'recovering',owner:signed.owner,epoch:signed.epoch};assert.equal(c.avatarScope,'recovering:'+JSON.stringify([signed.owner,signed.epoch]));scope=guest;assert.equal(c.avatarScope,'guest:guest');const png=new Blob(['x'],{type:'image/png'});await assert.rejects(client(async()=>json({revision:1,etag:'ab'.repeat(32)},201)).uploadAvatar(png,0),fail('protocol'));await assert.rejects(client(async()=>json({avatar_url:'http://[',revision:1})).avatar(id),fail('protocol'));});
+
+test('public author avatar URLs work for guests without sending credentials',()=>{
+ const c=client(()=>{throw new Error('must not fetch')},()=>guest);
+ assert.equal(c.publicAuthorAvatarURL(id),`https://api.example.invalid/v1/authors/${id}/avatar`);
+ assert.throws(()=>c.publicAuthorAvatarURL('../private'),fail('invalid_input'));
+});
