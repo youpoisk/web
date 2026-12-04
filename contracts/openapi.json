@@ -14633,6 +14633,12 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 9007199254740991
+                },
+                "avatar_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "maxLength": 2048,
+                  "description": "Optional YouTube channel avatar on an allowlisted Google image host; absent if unavailable."
                 }
               }
             }

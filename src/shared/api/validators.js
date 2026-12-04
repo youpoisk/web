@@ -5066,7 +5066,7 @@ function validate114(data, { instancePath = "", parentData, parentDataProperty, 
 }
 validate114.evaluated = { "props": true, "dynamicProps": false, "dynamicItems": false };
 var schema_ChannelDirectoryPage = validate117;
-var schema59 = { "type": "object", "additionalProperties": false, "required": ["items"], "properties": { "items": { "type": "array", "maxItems": 12, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "identity_verified", "videos_count"], "properties": { "id": { "type": "string", "format": "uuid" }, "name": { "type": ["string", "null"], "maxLength": 150 }, "identity_verified": { "type": "boolean" }, "videos_count": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 } } } }, "next_cursor": { "type": "string", "minLength": 1, "maxLength": 128 } } };
+var schema59 = { "type": "object", "additionalProperties": false, "required": ["items"], "properties": { "items": { "type": "array", "maxItems": 12, "items": { "type": "object", "additionalProperties": false, "required": ["id", "name", "identity_verified", "videos_count"], "properties": { "id": { "type": "string", "format": "uuid" }, "name": { "type": ["string", "null"], "maxLength": 150 }, "identity_verified": { "type": "boolean" }, "videos_count": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }, "avatar_url": { "type": "string", "format": "uri", "maxLength": 2048, "description": "Optional YouTube channel avatar on an allowlisted Google image host; absent if unavailable." } } } }, "next_cursor": { "type": "string", "minLength": 1, "maxLength": 128 } } };
 function validate117(data, { instancePath = "", parentData, parentDataProperty, rootData = data, dynamicAnchors = {} } = {}) {
   let vErrors = null;
   let errors = 0;
@@ -5116,7 +5116,7 @@ function validate117(data, { instancePath = "", parentData, parentDataProperty, 
                         } else {
                           const _errs6 = errors;
                           for (const key1 in data1) {
-                            if (!(key1 === "id" || key1 === "name" || key1 === "identity_verified" || key1 === "videos_count")) {
+                            if (!(key1 === "id" || key1 === "name" || key1 === "identity_verified" || key1 === "videos_count" || key1 === "avatar_url")) {
                               validate117.errors = [{ instancePath: instancePath + "/items/" + i0, schemaPath: "#/properties/items/items/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key1 }, message: "must NOT have additional properties" }];
                               return false;
                               break;
@@ -5199,6 +5199,33 @@ function validate117(data, { instancePath = "", parentData, parentDataProperty, 
                                   } else {
                                     var valid2 = true;
                                   }
+                                  if (valid2) {
+                                    if (data1.avatar_url !== void 0) {
+                                      let data6 = data1.avatar_url;
+                                      const _errs15 = errors;
+                                      if (errors === _errs15) {
+                                        if (errors === _errs15) {
+                                          if (typeof data6 === "string") {
+                                            if (func1(data6) > 2048) {
+                                              validate117.errors = [{ instancePath: instancePath + "/items/" + i0 + "/avatar_url", schemaPath: "#/properties/items/items/properties/avatar_url/maxLength", keyword: "maxLength", params: { limit: 2048 }, message: "must NOT have more than 2048 characters" }];
+                                              return false;
+                                            } else {
+                                              if (!formats52(data6)) {
+                                                validate117.errors = [{ instancePath: instancePath + "/items/" + i0 + "/avatar_url", schemaPath: "#/properties/items/items/properties/avatar_url/format", keyword: "format", params: { format: "uri" }, message: 'must match format "uri"' }];
+                                                return false;
+                                              }
+                                            }
+                                          } else {
+                                            validate117.errors = [{ instancePath: instancePath + "/items/" + i0 + "/avatar_url", schemaPath: "#/properties/items/items/properties/avatar_url/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                            return false;
+                                          }
+                                        }
+                                      }
+                                      var valid2 = _errs15 === errors;
+                                    } else {
+                                      var valid2 = true;
+                                    }
+                                  }
                                 }
                               }
                             }
@@ -5226,15 +5253,15 @@ function validate117(data, { instancePath = "", parentData, parentDataProperty, 
           }
           if (valid0) {
             if (data.next_cursor !== void 0) {
-              let data6 = data.next_cursor;
-              const _errs15 = errors;
-              if (errors === _errs15) {
-                if (typeof data6 === "string") {
-                  if (func1(data6) > 128) {
+              let data7 = data.next_cursor;
+              const _errs17 = errors;
+              if (errors === _errs17) {
+                if (typeof data7 === "string") {
+                  if (func1(data7) > 128) {
                     validate117.errors = [{ instancePath: instancePath + "/next_cursor", schemaPath: "#/properties/next_cursor/maxLength", keyword: "maxLength", params: { limit: 128 }, message: "must NOT have more than 128 characters" }];
                     return false;
                   } else {
-                    if (func1(data6) < 1) {
+                    if (func1(data7) < 1) {
                       validate117.errors = [{ instancePath: instancePath + "/next_cursor", schemaPath: "#/properties/next_cursor/minLength", keyword: "minLength", params: { limit: 1 }, message: "must NOT have fewer than 1 characters" }];
                       return false;
                     }
@@ -5244,7 +5271,7 @@ function validate117(data, { instancePath = "", parentData, parentDataProperty, 
                   return false;
                 }
               }
-              var valid0 = _errs15 === errors;
+              var valid0 = _errs17 === errors;
             } else {
               var valid0 = true;
             }
@@ -56266,7 +56293,7 @@ function validate780(data, { instancePath = "", parentData, parentDataProperty, 
                         } else {
                           const _errs6 = errors;
                           for (const key1 in data1) {
-                            if (!(key1 === "id" || key1 === "name" || key1 === "identity_verified" || key1 === "videos_count")) {
+                            if (!(key1 === "id" || key1 === "name" || key1 === "identity_verified" || key1 === "videos_count" || key1 === "avatar_url")) {
                               validate780.errors = [{ instancePath: instancePath + "/items/" + i0, schemaPath: "#/properties/items/items/additionalProperties", keyword: "additionalProperties", params: { additionalProperty: key1 }, message: "must NOT have additional properties" }];
                               return false;
                               break;
@@ -56349,6 +56376,33 @@ function validate780(data, { instancePath = "", parentData, parentDataProperty, 
                                   } else {
                                     var valid2 = true;
                                   }
+                                  if (valid2) {
+                                    if (data1.avatar_url !== void 0) {
+                                      let data6 = data1.avatar_url;
+                                      const _errs15 = errors;
+                                      if (errors === _errs15) {
+                                        if (errors === _errs15) {
+                                          if (typeof data6 === "string") {
+                                            if (func1(data6) > 2048) {
+                                              validate780.errors = [{ instancePath: instancePath + "/items/" + i0 + "/avatar_url", schemaPath: "#/properties/items/items/properties/avatar_url/maxLength", keyword: "maxLength", params: { limit: 2048 }, message: "must NOT have more than 2048 characters" }];
+                                              return false;
+                                            } else {
+                                              if (!formats52(data6)) {
+                                                validate780.errors = [{ instancePath: instancePath + "/items/" + i0 + "/avatar_url", schemaPath: "#/properties/items/items/properties/avatar_url/format", keyword: "format", params: { format: "uri" }, message: 'must match format "uri"' }];
+                                                return false;
+                                              }
+                                            }
+                                          } else {
+                                            validate780.errors = [{ instancePath: instancePath + "/items/" + i0 + "/avatar_url", schemaPath: "#/properties/items/items/properties/avatar_url/type", keyword: "type", params: { type: "string" }, message: "must be string" }];
+                                            return false;
+                                          }
+                                        }
+                                      }
+                                      var valid2 = _errs15 === errors;
+                                    } else {
+                                      var valid2 = true;
+                                    }
+                                  }
                                 }
                               }
                             }
@@ -56376,15 +56430,15 @@ function validate780(data, { instancePath = "", parentData, parentDataProperty, 
           }
           if (valid0) {
             if (data.next_cursor !== void 0) {
-              let data6 = data.next_cursor;
-              const _errs15 = errors;
-              if (errors === _errs15) {
-                if (typeof data6 === "string") {
-                  if (func1(data6) > 128) {
+              let data7 = data.next_cursor;
+              const _errs17 = errors;
+              if (errors === _errs17) {
+                if (typeof data7 === "string") {
+                  if (func1(data7) > 128) {
                     validate780.errors = [{ instancePath: instancePath + "/next_cursor", schemaPath: "#/properties/next_cursor/maxLength", keyword: "maxLength", params: { limit: 128 }, message: "must NOT have more than 128 characters" }];
                     return false;
                   } else {
-                    if (func1(data6) < 1) {
+                    if (func1(data7) < 1) {
                       validate780.errors = [{ instancePath: instancePath + "/next_cursor", schemaPath: "#/properties/next_cursor/minLength", keyword: "minLength", params: { limit: 1 }, message: "must NOT have fewer than 1 characters" }];
                       return false;
                     }
@@ -56394,7 +56448,7 @@ function validate780(data, { instancePath = "", parentData, parentDataProperty, 
                   return false;
                 }
               }
-              var valid0 = _errs15 === errors;
+              var valid0 = _errs17 === errors;
             } else {
               var valid0 = true;
             }

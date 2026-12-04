@@ -2161,6 +2161,11 @@ export interface components {
         } & unknown;
         ChannelDirectoryPage: {
             items: {
+                /**
+                 * Format: uri
+                 * @description Optional YouTube channel avatar on an allowlisted Google image host; absent if unavailable.
+                 */
+                avatar_url?: string;
                 /** Format: uuid */
                 id: string;
                 identity_verified: boolean;
