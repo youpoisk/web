@@ -73,16 +73,10 @@ export function ChannelPage({ publicClient, client, writer, channelId,ownerId=nu
     }
   }
   return <section className="channel-page" aria-busy={loading || saving}>
-    <header className="channel-page-heading"><div className="eyebrow">СТРАНИЦА КАНАЛА</div>
-    <h1>{card?.name ?? 'Канал YouPoisk'}</h1></header>
+    <header className="channel-page-heading"><div><div className="eyebrow">СТРАНИЦА КАНАЛА</div><h1>{card?.name ?? 'Канал YouPoisk'}</h1>{card?.url&&<a className="secondary" href={card.url} target="_blank" rel="noreferrer">Открыть канал на YouTube ↗</a>}</div>{card&&<div className="yp-channel-score"><span>Оценка канала</span><strong>{card.rating.average ?? '—'}<small> / 10</small></strong><span>{card.rating.count ? `Оценок в YouPoisk: ${card.rating.count}` : 'Пока нет оценок'}</span></div>}</header>
     {loading && <p role="status">Загружаем канал…</p>}
     {error && <p role="alert">{error}</p>}
     {card && <>
-      <div className="panel rating-panel">
-        <div className="big-score">{card.rating.average ?? '—'}</div>
-        <p className="muted">{card.rating.count ? `Оценок в YouPoisk: ${card.rating.count}` : 'Пока нет оценок'}</p>
-        {card.url && <a className="secondary" href={card.url} target="_blank" rel="noreferrer">Открыть канал на YouTube ↗</a>}
-      </div>
       {!card.identity_verified ? <p className="notice">Идентичность канала пока не подтверждена. Откройте одно из видео ниже и нажмите «Подтвердить канал». После проверки через YouTube станет доступна оценка.</p>
         : client && writer ? <div className="panel">
           <h2>Ваша оценка канала</h2>
