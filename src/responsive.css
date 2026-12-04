@@ -86,3 +86,25 @@ body:has(.yp-site dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.yp-site *{animation:none!important;scroll-behavior:auto!important}}
 
 .yp-site .person-line>div{min-width:0;flex:1}.yp-site .friend-score{flex-shrink:0;white-space:nowrap}.yp-site .recommendation>div{min-width:0}
+
+/* Let the menu grow upwards into all available screen space before scrolling. */
+@media(min-width:1101px){
+ .yp-site .yp-nav-sticky{top:20px;height:var(--yp-nav-available-height,calc(100dvh - 160px));max-height:100%;padding-bottom:0;gap:20px}
+ .yp-site .yp-nav-sticky>#yp-personal-menu{max-height:none;flex:0 1 auto;min-height:0;overflow:auto}
+}
+
+/* Keep header actions together; the guest auth group must not split the toolbar. */
+.yp-site .yp-header-actions{display:flex;align-items:center;gap:14px;margin-left:auto;min-width:0;max-width:100%;flex-wrap:wrap}
+.yp-site .topbar .yp-header-actions .guest-header{margin-left:0;gap:8px}
+.yp-site .yp-header-actions>.yp-install{position:relative;margin-left:0}
+.yp-site .yp-header-actions>.yp-install .yp-install-panel{top:calc(100% + 12px);right:0;max-width:calc(100vw - 32px);width:300px}
+@media(min-width:761px) and (max-width:1359px){
+ .yp-site .yp-header-actions .yp-install-compact summary{width:44px;height:44px;padding:0;justify-content:center}
+ .yp-site .yp-header-actions .yp-install-compact summary>span,.yp-site .yp-header-actions .yp-install-compact summary>svg:last-child{display:none}
+}
+@media(max-width:760px){
+ .yp-site .yp-header-actions{display:contents}
+ .yp-site .yp-header-actions>.yp-install{position:static;margin-left:auto}
+ .yp-site .yp-header-actions>.yp-install .yp-install-panel{top:calc(100% - 4px);right:0;max-width:100%}
+ .yp-site .topbar .yp-header-actions .guest-header{flex-basis:100%;width:100%;justify-content:flex-end}
+}
