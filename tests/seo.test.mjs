@@ -8,7 +8,7 @@ test('public routes resolve directly; old fragments and private navigation stay 
  for(const path of ['/profile','/messages','/user/'+id,'/settings','/ap'])assert.equal(publicRoute(path),false);
  assert.equal(readRoute(base+'?video=bad'),'/not-found');assert.equal(readRoute(base+'?page=secret'),'/not-found');
  assert.equal(readRoute(base+'?video=abcdefghijk#/settings'),'/settings');
- const calls=[];const w={location:{href:base+'?video=abcdefghijk#/profile'},history:{state:{x:1},replaceState(...v){calls.push(v)}}};normalizePublicLocation(w);assert.equal(calls[0][2],base+'#/profile');
+ const calls=[];const w={location:{href:base+'?video=abcdefghijk#/profile'},history:{state:{x:1},replaceState(...v){calls.push(v)}}};normalizePublicLocation(w);assert.equal(calls[0][2],base+'?page=profile');
  w.location.href=base+'?video=abcdefghijk#/';normalizePublicLocation(w);assert.equal(calls[1][2],base);
  w.location.href=base+'?code=x&state=s#/video/abcdefghijk';normalizePublicLocation(w);assert.equal(calls.length,2);
  w.location.href=base+'#/video/abcdefghijk';normalizePublicLocation(w);assert.equal(calls[2][2],base+'?video=abcdefghijk');
@@ -46,3 +46,7 @@ test('ordinary public click uses history without reloading; modified and externa
  const before=calls.length;listener({...event,defaultPrevented:false,ctrlKey:true});a.href='https://external.example/';listener({...event,defaultPrevented:false});assert.equal(calls.length,before);stop();assert.equal(calls.at(-1),'removed');
  }finally{globalThis.Element=oldElement;globalThis.PopStateEvent=oldPop}
 });
+
+test('feed uses a hashless query URL without making private activity indexable',()=>{assert.equal(routeHref('/feed'),'?page=feed');assert.equal(readRoute(base+'?page=feed'),'/feed');assert.equal(publicRoute('/feed'),false);assert.equal(pageSEO('/feed').index,false);let location;normalizePublicLocation({location:{href:base+'?video=abcdefghijk#/feed'},history:{state:null,replaceState(_s,_t,url){location=url}}});assert.equal(location,base+'?page=feed')});
+
+test('all private route links roundtrip without fragments and remain noindex',()=>{for(const path of ['/profile','/settings','/feed','/watchlist','/ratings','/messages','/messages/system','/messages/'+id,'/user/'+id,'/friends','/subscriptions','/notifications','/extension','/moderation','/login','/register']){const href=new URL(routeHref(path),base).href;assert.equal(new URL(href).hash,'');assert.equal(readRoute(href),path);assert.equal(publicRoute(path),false);assert.equal(pageSEO(path).index,false)}});

@@ -49,7 +49,7 @@ const STATUS_LABEL: Record<Status, string> = { open: 'Открытые', dismiss
 const REASON_LABEL = Object.fromEntries(REPORT_REASONS) as Record<string, string>;
 const KIND_LABEL: Record<string, string> = { user: 'Пользователь', review: 'Рецензия', channel_review:'Отзыв о канале',message: 'Сообщение',avatar:'Аватар' };
 const ACTION_LABEL: Record<string, string> = { remove_avatar:'Удалил аватар',dismiss: 'Отклонил жалобу', hide: 'Скрыл рецензию', suspend: 'Заблокировал аккаунт' };
-const person = (u: { id:string;login: string | null; status: string },client:Pick<ApiClient,'request'>) => <><a href={`#/user/${u.id}`}><UserName client={client} userId={u.id} name={u.login ? '@' + u.login : 'удалённый аккаунт'}/></a>{u.status === 'disabled' ? ' (заблокирован)' : ''}</>;
+const person = (u: { id:string;login: string | null; status: string },client:Pick<ApiClient,'request'>) => <><a href={`?page=user/${u.id}`}><UserName client={client} userId={u.id} name={u.login ? '@' + u.login : 'удалённый аккаунт'}/></a>{u.status === 'disabled' ? ' (заблокирован)' : ''}</>;
 
 /** Staff page. Account-keyed by the parent; the server enforces the role. */
 export function ModerationPage({ client, role }: { client: Pick<ApiClient, 'request'>; role: 'admin' | 'moderator' }) {
@@ -153,5 +153,5 @@ export function ModerationRoute({ client }: { client: Pick<ApiClient, 'request'>
 export function ModerationLink({ client, active }: { client: Pick<ApiClient, 'request'>; active: boolean }) {
   const { role } = useStaffRole(client);
   if(role==='admin'||role==='moderator'){const config=authConfig((import.meta as unknown as {env:Record<string,string|boolean|undefined>}).env,location);return <a className="settings-link" href={(import.meta as unknown as {env:Record<string,string|boolean|undefined>}).env.DEV?'/ap':config.apiOrigin+'/ap'}><ShieldCheck size={18}/>Администрирование</a>;}
-  return role ? <a className={active ? 'settings-link active' : 'settings-link'} href="#/moderation">Модерация</a> : null;
+  return role ? <a className={active ? 'settings-link active' : 'settings-link'} href="?page=moderation">Модерация</a> : null;
 }

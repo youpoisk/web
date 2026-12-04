@@ -82,7 +82,7 @@ export function BlockControl({ client, userId, onBlocked, inline = false }: { cl
       <p>Заблокировать пользователя? Вы перестанете видеть профили и рекомендации друг друга. Дружба, обе подписки и заявки будут удалены. После разблокировки они автоматически не восстановятся.</p>
       <div className="actions"><button className="primary" disabled={saving} onClick={() => void block()}>{saving ? 'Блокируем…' : 'Подтвердить блокировку'}</button><button className="secondary" disabled={saving} onClick={() => { setConfirming(false); setMessage(''); }}>Отмена</button></div>
     </div>}
-    {message && <p className="profile-meta" role="status">{message} <a href="#/settings">Управление блокировками в настройках</a></p>}
+    {message && <p className="profile-meta" role="status">{message} <a href="?page=settings">Управление блокировками в настройках</a></p>}
   </>;
   return <div className="panel" aria-busy={saving}>
     {!confirming ? <button className="secondary" onClick={() => setConfirming(true)}>Заблокировать пользователя</button> : <>
@@ -90,6 +90,6 @@ export function BlockControl({ client, userId, onBlocked, inline = false }: { cl
       <div className="actions"><button className="primary" disabled={saving} onClick={() => void block()}>Подтвердить блокировку</button><button className="secondary" disabled={saving} onClick={() => { setConfirming(false); setMessage(''); }}>Отмена</button></div>
     </>}
     <p role="status">{message}</p>
-    {message && <a href="#/settings">Управление блокировками в настройках</a>}
+    {message && <a href="?page=settings">Управление блокировками в настройках</a>}
   </div>;
 }

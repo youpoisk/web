@@ -10,7 +10,7 @@ function FeedAuthor({ item: it, client }: { item: FeedItem; client: Pick<ApiClie
   return <div className="feed-contribution">
     <div className="person-line">
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar small-avatar"/>
-      <div><a href={`#/user/${it.user.id}`}><strong><bdi><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></bdi></strong></a><p className="muted small">{it.review !== null && it.rating !== null ? 'оценил и написал рецензию' : it.review !== null ? 'написал рецензию' : 'оценил видео'} · {new Date(it.changed_at).toLocaleDateString('ru-RU')}</p></div>
+      <div><a href={`?page=user/${it.user.id}`}><strong><bdi><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></bdi></strong></a><p className="muted small">{it.review !== null && it.rating !== null ? 'оценил и написал рецензию' : it.review !== null ? 'написал рецензию' : 'оценил видео'} · {new Date(it.changed_at).toLocaleDateString('ru-RU')}</p></div>
       {it.rating !== null && <b className="friend-score"><span className="rating-value">{it.rating}</span>/10</b>}
     </div>
     {it.review !== null && <p className="own-review-text" dir="auto"><ReviewText client={client} userId={it.user.id} text={it.review}/></p>}

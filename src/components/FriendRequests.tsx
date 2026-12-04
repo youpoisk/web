@@ -71,7 +71,7 @@ export function FriendRequestsList({ client, direction }: { client: Pick<ApiClie
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className={`avatar person-avatar color${i % 3 + 1}`}/>
       <h2><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></h2>
       <p className="muted">@{it.user.login} · {direction === 'incoming' ? 'хочет добавить вас в друзья' : 'заявка отправлена'} {new Date(it.created_at).toLocaleDateString('ru-RU')}</p>
-      <a href={`#/user/${it.user.id}`}>Открыть профиль</a>
+      <a href={`?page=user/${it.user.id}`}>Открыть профиль</a>
       <div className="actions">{direction === 'incoming'
         ? <><button className="primary" disabled={busy !== null || loading} onClick={() => void act(it, true)}>Принять</button><button className="secondary" disabled={busy !== null || loading} onClick={() => void act(it, false)}>Отклонить</button></>
         : <button className="secondary" disabled={busy !== null || loading} onClick={() => void act(it, false)}>Отменить заявку</button>}</div>
@@ -128,7 +128,7 @@ export function PeopleSearch({ client, onFollowingChanged }: { client: Pick<ApiC
     {items && !loading && items.length === 0 && <p className="small muted">Никого не нашли.</p>}
     {items && items.map(it => <div className="person-line" key={it.user.id}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar small-avatar"/>
-      <div><a href={`#/user/${it.user.id}`}><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong></a><p className="small muted">@{it.user.login}{status[it.relation] ? ' · ' + status[it.relation] : ''}</p></div>
+      <div><a href={`?page=user/${it.user.id}`}><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong></a><p className="small muted">@{it.user.login}{status[it.relation] ? ' · ' + status[it.relation] : ''}</p></div>
       <div className="people-search-actions">{it.relation === 'none' && <button className="secondary" disabled={busy !== null || loading} onClick={() => void send(it)}>Добавить в друзья</button>}{it.relation !== 'self' && <SearchFollowButton client={client} userId={it.user.id} onChanged={onFollowingChanged}/>}</div>
     </div>)}
   </section>;

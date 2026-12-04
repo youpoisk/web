@@ -46,10 +46,10 @@ export function ConversationsList({ client }: { client: Pick<ApiClient, 'request
       <span className="empty-icon" aria-hidden="true"><MessageCircle size={28}/></span>
       <h2>Переписок пока нет</h2>
       <p>Писать можно только друзьям. Откройте профиль друга и нажмите «Написать сообщение», чтобы начать диалог.</p>
-      <a className="primary" href="#/friends">Перейти к друзьям</a>
+      <a className="primary" href="?page=friends">Перейти к друзьям</a>
     </div>}
     {system&&<SystemConversationLink summary={system}/>}
-    {items.map(it => <a className={`conversation-line${it.unread_count ? ' unread' : ''}`} key={it.id} href={`#/messages/${it.user.id}`}>
+    {items.map(it => <a className={`conversation-line${it.unread_count ? ' unread' : ''}`} key={it.id} href={`?page=messages/${it.user.id}`}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar small-avatar"/>
       <span className="conversation-text"><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong><span className="small muted"><bdi dir="auto">{preview(it.last_message)}</bdi></span></span>
       <span className="small muted">{when(it.last_message.created_at)}</span>
@@ -140,7 +140,7 @@ export function ChatThread({ client, userId }: { client: Pick<ApiClient, 'reques
   const lastMine = [...items].reverse().find(m => m.mine);
   const title = user ? user.name || user.login : 'Переписка';
   return <section className="panel chat" aria-busy={loading} aria-labelledby="chat-title">
-    <div className="chat-head"><a href="#/messages">← Все переписки</a><h2 id="chat-title">{user ? <a href={`#/user/${userId}`}><UserName client={client} userId={userId} name={title}/> <span className="small muted">@{user.login}</span></a> : title}</h2></div>
+    <div className="chat-head"><a href="?page=messages">← Все переписки</a><h2 id="chat-title">{user ? <a href={`?page=user/${userId}`}><UserName client={client} userId={userId} name={title}/> <span className="small muted">@{user.login}</span></a> : title}</h2></div>
     {loading && <p role="status">Загружаем переписку…</p>}
     {error && <p role="alert">{error} <button className="text-button" onClick={() => { setLoading(true); schedule.current?.refresh(); }}>Повторить</button></p>}
     {older && <button className="secondary" disabled={olderLoading} onClick={() => void loadOlder()}>{olderLoading ? 'Загружаем…' : 'Показать ранние сообщения'}</button>}
