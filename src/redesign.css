@@ -76,3 +76,5 @@ html{background:var(--yp-paper);scroll-behavior:smooth}body{background:var(--yp-
 .yp-home-intro .yp-highlight-trust{background:#ccebd9;color:#184630}
 :root[data-theme=dark] .yp-home-intro .yp-highlight-discovery{background:#634b24;color:#fff0ce}
 :root[data-theme=dark] .yp-home-intro .yp-highlight-trust{background:#234c3b;color:#d4f6e3}
+
+.yp-site .channel-page-heading h1 + .secondary{margin-top:20px}
