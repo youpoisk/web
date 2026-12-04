@@ -59,3 +59,15 @@ html{background:var(--yp-paper);scroll-behavior:smooth}body{background:var(--yp-
 @media(max-width:600px){.yp-site .conversations-panel .conversation-line{padding:16px;gap:12px;flex-wrap:wrap}.yp-site .conversations-panel .conversation-text{flex:1;min-width:120px}.yp-site .conversations-panel .conversation-line>.small{margin-left:60px}}
 
 .yp-site .tabs + .form-panel{border-top:0;padding-top:8px}
+
+.yp-site .notifications-panel{display:flex;flex-direction:column;gap:24px}
+.yp-site .notifications-panel>.actions{margin:0;justify-content:flex-end}
+.yp-site .notifications-panel>.notice,.yp-site .notifications-panel>p{margin:0}
+.yp-site .notifications-panel .notification-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.yp-site .notifications-panel .notification{padding:0;border:1px solid var(--yp-line);border-radius:16px;background:var(--yp-surface);overflow:hidden;min-width:0}
+.yp-site .notifications-panel .notification.unread{background:var(--yp-tint);border-color:var(--yp-blue)}
+.yp-site .notifications-panel .notification-button{padding:20px;align-items:flex-start;text-align:left;min-width:0}
+.yp-site .notifications-panel .notification-text{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.yp-site .notifications-panel .notification-button .avatar{flex-shrink:0;width:44px;height:44px}
+.yp-site .notifications-panel .notification-button:focus-visible{outline:2px solid var(--yp-blue);outline-offset:-3px}
+@media(max-width:600px){.yp-site .notifications-panel{padding:20px;gap:20px}.yp-site .notifications-panel>.actions{justify-content:flex-start}.yp-site .notifications-panel .notification-button{padding:16px;gap:12px}}

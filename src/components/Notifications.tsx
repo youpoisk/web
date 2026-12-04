@@ -52,20 +52,20 @@ export function NotificationsList({ client, open }: { client: Pick<ApiClient, 'r
     finally { saving.current = false; }
   }
   const unread = items.some(x => !x.read);
-  return <section className="panel" aria-busy={loading}>
+  return <section className="panel notifications-panel" aria-busy={loading}>
     <div className="actions"><button className="secondary" disabled={loading} onClick={() => void load(null)}>Обновить</button>{unread && <button className="secondary" onClick={() => void readAll()}>Отметить все прочитанными</button>}</div>
     {loading && !items.length && <p role="status">Загружаем уведомления…</p>}
     {error && <p role="alert">Не удалось загрузить уведомления. <button className="text-button" onClick={() => void load(failedAfter)}>Повторить</button></p>}
     {!loading && !error && !items.length && <p className="notice">Уведомлений пока нет. Здесь появятся заявки в друзья и новые сообщения.</p>}
-    <ul className="notification-list">
+    {items.length>0&&<ul className="notification-list">
       {items.map(n => <li key={n.id} className={n.read ? 'notification' : 'notification unread'}>
         <button className="notification-button" onClick={() => void follow(n)}>
           <Avatar client={client} userId={n.actor.id} name={n.actor.name || n.actor.login} className="avatar small-avatar"/>
           <span className="notification-text"><span>{!n.read && <span className="sr-only">Новое: </span>}<bdi dir="auto">{(()=>{const name=n.actor.name||n.actor.login;const text=notificationText(n);const at=text.indexOf(name);return at<0?text:<>{text.slice(0,at)}<UserName client={client} userId={n.actor.id} name={name}/>{text.slice(at+name.length)}</>})()}</bdi></span><span className="small muted">{when(n.occurred_at)}</span></span>
         </button>
       </li>)}
-    </ul>
+    </ul>}
     {next && <button className="secondary" disabled={loading} onClick={() => void load(next)}>Показать ещё</button>}
-    <p role="status" className="small">{notice}</p>
+    {notice&&<p role="status" className="small">{notice}</p>}
   </section>;
 }
