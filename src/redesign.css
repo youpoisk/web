@@ -71,3 +71,8 @@ html{background:var(--yp-paper);scroll-behavior:smooth}body{background:var(--yp-
 .yp-site .notifications-panel .notification-button .avatar{flex-shrink:0;width:44px;height:44px}
 .yp-site .notifications-panel .notification-button:focus-visible{outline:2px solid var(--yp-blue);outline-offset:-3px}
 @media(max-width:600px){.yp-site .notifications-panel{padding:20px;gap:20px}.yp-site .notifications-panel>.actions{justify-content:flex-start}.yp-site .notifications-panel .notification-button{padding:16px;gap:12px}}
+
+.yp-home-intro .yp-highlight-discovery{background:#ffe4aa;color:#493415}
+.yp-home-intro .yp-highlight-trust{background:#ccebd9;color:#184630}
+:root[data-theme=dark] .yp-home-intro .yp-highlight-discovery{background:#634b24;color:#fff0ce}
+:root[data-theme=dark] .yp-home-intro .yp-highlight-trust{background:#234c3b;color:#d4f6e3}
