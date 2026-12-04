@@ -1,0 +1,88 @@
+/* YP-120: reflow depends on available content width, including browser zoom. */
+.yp-site .topbar{position:relative}
+.yp-site .topbar>.yp-install{position:static}
+.yp-site .topbar>.yp-install .yp-install-panel{top:calc(100% - 4px);right:0;max-width:100%;width:300px}
+.yp-site :is(h1,h2,h3,p,.notice,.profile-login,.person-line,.footer-contact){overflow-wrap:anywhere}
+.yp-site :is(.page-head,.profile-identity,.chat-head,.review-editor-heading,.review-editor-footer,.favorite-tags-header,.favorite-tags-footer,.channel-page-actions){flex-wrap:wrap;min-width:0}
+.yp-site :is(.page-head,.profile-identity,.chat-head,.review-editor-heading)>div{min-width:0;max-width:100%}
+.yp-site :is(.actions,.tabs,.yp-card-score,.people-search-actions){flex-wrap:wrap;min-width:0;max-width:100%}
+.yp-site :is(.primary,.secondary,.text-button,.icon-btn,.theme-toggle,summary){min-height:44px}
+.yp-site :is(.icon-btn,.theme-toggle){min-width:44px;flex-shrink:0}
+.yp-site button svg,.yp-site summary svg{flex-shrink:0}
+.yp-site :is(input,textarea,select){min-width:0;max-width:100%}
+.yp-site :is(.author-search,.people-list-search,.chat-compose,.setting-row,.device-card){min-width:0;max-width:100%}
+.yp-site :is(.profile-identity,.person-line) .avatar{flex-shrink:0}
+.yp-site .yp-personal-menu :is(a,strong,small){overflow-wrap:anywhere}
+.yp-site .yp-card-score{row-gap:8px}
+.yp-site .chat-head{align-items:flex-start}
+.yp-site .message{min-width:0;overflow-wrap:anywhere}
+.yp-site .message p{overflow-wrap:anywhere;white-space:pre-wrap}
+.yp-site .notification-text{flex:1}
+.yp-site .review-editor-label{flex-wrap:wrap;gap:8px}
+.yp-site :focus-visible{outline:2px solid var(--yp-blue);outline-offset:3px}
+.yp-site dialog{box-sizing:border-box;max-width:min(530px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overscroll-behavior:contain;scroll-padding-block:20px}
+.yp-site dialog .actions{flex-wrap:wrap}
+.yp-site .yp-dialog-heading>.icon-btn{margin:-8px -8px 0 0}
+body:has(.yp-site dialog[open]){overflow:hidden}
+.yp-site>footer .footer-contact{min-width:0;overflow-wrap:anywhere}
+.yp-site .score-row button{min-width:44px;min-height:44px}
+@container yp-content (max-width:900px){
+ .yp-site .detail-grid{grid-template-columns:minmax(0,1fr)}
+ .yp-site .detail-grid>aside{position:static;order:0}
+ .yp-site .favorite-tags-body{grid-template-columns:minmax(0,1fr)}
+ .yp-site .setting-row{flex-wrap:wrap;gap:12px}
+ .yp-site .setting-row>div{flex:1 1 240px}
+ .yp-site .setting-row select{flex:0 1 100%;max-width:100%}
+}
+@container yp-content (max-width:640px){
+ .yp-site :is(.recommendation,.feed-post.recommendation){grid-template-columns:minmax(0,1fr)}
+ .yp-site .feed-video{grid-template-columns:minmax(0,1fr);flex-wrap:wrap;min-width:0}
+ .yp-site .feed-video img{width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ .yp-site .recommendation-poster{width:100%;max-width:none}
+ .yp-site .channel-page-heading{grid-template-columns:minmax(0,1fr)}
+ .yp-site .yp-channel-score{border-left:0;border-top:1px solid var(--yp-line);padding:20px 0 0}
+ .yp-site .profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .yp-site .avatar-editor-body,.yp-site .avatar-crop{align-items:flex-start;flex-wrap:wrap}
+ .yp-site .profile-actions-end{margin-left:0;flex-wrap:wrap}
+ .yp-site .review-editor-heading,.yp-site .review-editor-footer{flex-wrap:wrap;gap:12px}
+ .yp-site .review-editor-badge{margin-left:0}
+ .yp-site .favorite-tags-footer{flex-direction:column;align-items:stretch}
+ .yp-site .chat-head{flex-direction:column;gap:16px}
+}
+@media(max-width:480px){
+ :root{--yp-main-width:calc(100% - 32px)}
+ .yp-site .topbar{gap:10px;min-height:76px;padding-block:12px}
+ .yp-site .header-brand{gap:7px;margin-right:auto}
+ .yp-site .header-wordmark{font-size:23px}
+ .yp-site .topbar>.yp-install{margin-left:0}
+ .yp-site .yp-install-compact summary{width:44px;height:44px;min-height:44px}
+ .yp-site .guest-header{width:100%;justify-content:flex-end;flex-wrap:wrap}
+ .yp-site .guest-header a{min-height:44px}
+ .yp-site .yp-hero-actions{gap:18px}
+ .yp-site .yp-how{max-width:calc(100% - 28px);margin:14px}
+ .yp-site :is(.panel,.favorite-tags){padding:20px}
+ .yp-site .form-panel,.yp-site .video-review-editor,.yp-site .video-review-panel{padding-inline:0}
+ .yp-site .channel-directory-card,.yp-site .people-grid .person-card{padding:20px}
+ .yp-site .yp-how-steps{gap:22px}
+ .yp-site .yp-how-steps li{grid-template-columns:22px minmax(0,1fr);gap:10px}
+ .yp-site dialog{padding:20px;width:calc(100% - 24px)}
+ .yp-site .yp-dialog-heading{gap:12px}
+ .yp-site .yp-dialog-heading h2{font-size:22px}
+ .yp-site .yp-how-steps .secondary,.yp-site .yp-how-steps .yp-install summary{height:auto;min-height:52px}
+ .yp-site .custom-tag-row{flex-wrap:wrap}
+ .yp-site .custom-tag-row .custom-tag-field{flex:1 1 160px}
+ .yp-site .profile-stats{gap:20px 12px}
+ .yp-site .profile-identity{align-items:flex-start}
+ .yp-site .profile-avatar{width:64px;height:64px;font-size:26px}
+ .yp-site .channel-directory-card-head{gap:12px}
+ .yp-site .notification-button{gap:12px}
+ .yp-site>footer{padding-inline:16px;padding-bottom:76px}
+ .yp-site>footer .footer-contact{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media(max-height:500px) and (min-width:1101px){
+ .yp-site .yp-nav-sticky{top:12px;height:calc(100dvh - 24px);padding-bottom:12px;gap:12px}
+ .yp-site .yp-nav-sticky>#yp-personal-menu{max-height:calc(100% - 112px)}
+}
+@media(prefers-reduced-motion:reduce){.yp-site *{animation:none!important;scroll-behavior:auto!important}}
+
+.yp-site .person-line>div{min-width:0;flex:1}.yp-site .friend-score{flex-shrink:0;white-space:nowrap}.yp-site .recommendation>div{min-width:0}
