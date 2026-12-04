@@ -78,3 +78,5 @@ html{background:var(--yp-paper);scroll-behavior:smooth}body{background:var(--yp-
 :root[data-theme=dark] .yp-home-intro .yp-highlight-trust{background:#234c3b;color:#d4f6e3}
 
 .yp-site .channel-page-heading h1 + .secondary{margin-top:20px}
+
+.yp-site .yp-personal-menu .settings-link{margin:0}.yp-site .yp-personal-menu .staff-navigation-link{margin-bottom:8px;border:1px solid var(--yp-line);background:var(--yp-tint)}

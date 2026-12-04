@@ -150,8 +150,12 @@ export function ModerationRoute({ client }: { client: Pick<ApiClient, 'request'>
 }
 
 /** Sidebar link shown only to staff. */
+export function StaffNavigationLink({role,href,active=false}:{role:'admin'|'moderator'|null;href:string;active?:boolean}){
+ return role==='admin'||role==='moderator'?<a className={active?'staff-navigation-link active':'staff-navigation-link'} href={href}><ShieldCheck size={18}/>Администрирование</a>:null;
+}
 export function ModerationLink({ client, active }: { client: Pick<ApiClient, 'request'>; active: boolean }) {
-  const { role } = useStaffRole(client);
-  if(role==='admin'||role==='moderator'){const config=authConfig((import.meta as unknown as {env:Record<string,string|boolean|undefined>}).env,location);return <a className="settings-link" href={(import.meta as unknown as {env:Record<string,string|boolean|undefined>}).env.DEV?'/ap':config.apiOrigin+'/ap'}><ShieldCheck size={18}/>Администрирование</a>;}
-  return role ? <a className={active ? 'settings-link active' : 'settings-link'} href="?page=moderation">Модерация</a> : null;
+ const {role}=useStaffRole(client);
+ const env=(import.meta as unknown as {env:Record<string,string|boolean|undefined>}).env;
+ const config=authConfig(env,location);
+ return <StaffNavigationLink role={role} active={active} href={env.DEV?'/ap':config.apiOrigin+'/ap'}/>;
 }
