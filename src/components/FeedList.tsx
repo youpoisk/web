@@ -50,7 +50,6 @@ export function FeedList({ client }: { client: Pick<ApiClient, 'request'> }) {
       <button className={!grouped ? 'selected' : ''} aria-pressed={!grouped} onClick={() => setGrouped(false)}>По авторам</button>
       <button className={grouped ? 'selected' : ''} aria-pressed={grouped} onClick={() => setGrouped(true)}>По видео</button>
     </div>
-    {grouped && <p className="muted small">Одно видео — один пост с доступными вам оценками и рецензиями. Сначала видео с самыми свежими записями.{next ? ' «Показать ещё» дополнит общие посты более ранними оценками и рецензиями.' : ''}</p>}
     {loading && items.length === 0 && <p className="muted" role="status">Загружаем рекомендации…</p>}
     {error && <p className="notice" role="status">Не удалось загрузить рекомендации. <button className="text-button" disabled={loading} onClick={() => read(failedAfter)}>Повторить</button></p>}
     {!loading && !error && items.length === 0 && <p className="notice">У друзей и авторов, на которых вы подписаны, пока нет доступных оценок и рецензий.</p>}

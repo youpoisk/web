@@ -13,7 +13,7 @@ export function ChannelDirectory({client}:{client:Pick<ApiClient,'request'>|null
   catch{if(stamp===generation.current&&!ctl.signal.aborted)setError(true)}finally{if(stamp===generation.current){pending.current=false;setLoading(false)}}
  }
  useEffect(()=>{generation.current++;pending.current=false;setItems([]);setCursor(null);setError(false);setLoading(!!client);if(client)void load(null);return()=>{generation.current++;controller.current?.abort()}},[client]);
- return <section className="channel-directory" aria-busy={loading}><div className="page-head"><div><div className="eyebrow">АВТОРЫ ХОРОШИХ ВИДЕО</div><h1>Каналы</h1><p className="muted">Каналы, чьи видео оценивают и обсуждают в YouPoisk.</p></div></div>
+ return <section className="channel-directory" aria-busy={loading}><div className="page-head"><div><div className="eyebrow">АВТОРЫ ХОРОШИХ ВИДЕО</div><h1>Каналы</h1></div></div>
  {!client&&<p className="panel muted">Не удалось подключиться к YouPoisk.</p>}
  {loading&&!items.length&&<p className="muted" role="status">Загружаем каналы…</p>}
  {client&&!loading&&!error&&!items.length&&<div className="panel channel-directory-empty"><TvMinimal size={32}/><h2>Каналы скоро появятся</h2><p className="muted">Здесь будут авторы видео, у которых есть оценки или доступные вам рецензии.</p><a className="secondary" href="./">Вернуться к видео</a></div>}

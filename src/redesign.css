@@ -50,3 +50,12 @@ html{background:var(--yp-paper);scroll-behavior:smooth}body{background:var(--yp-
 @media(max-width:1100px){:root{--yp-main-width:calc(100% - 40px)}.yp-site .yp-page-layout{display:flex;flex-direction:column;gap:12px;padding-top:20px}.yp-site .yp-nav-column{position:static;display:block;width:100%}.yp-site .yp-nav-sticky{position:static;height:auto;max-height:none;gap:12px;padding:0}.yp-site .yp-nav-sticky>#yp-personal-menu{order:1;max-height:none;overflow:visible;box-shadow:none}.yp-site .yp-left-controls{order:0;flex-direction:row}.yp-site .topbar{padding-inline:0}.yp-site main{padding-top:12px}.yp-site>footer{padding-inline:20px}}
 @container yp-content (max-width:960px){.yp-site .video-grid,.yp-site .channel-directory-grid,.yp-site .people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container yp-content (max-width:560px){.yp-site .video-grid,.yp-site .channel-directory-grid,.yp-site .people-grid{grid-template-columns:minmax(0,1fr)}.yp-site .feed-post.recommendation,.yp-site .recommendation-list>.recommendation{grid-template-columns:minmax(0,1fr);padding:20px}}
+
+/* Conversation cards, including system notifications. */
+.yp-site .conversations-panel .conversation-line{padding:20px;margin-block:0 14px;border:1px solid var(--yp-line);border-radius:20px;background:var(--yp-surface);box-shadow:0 5px 20px #14293208;min-width:0;transition:background .15s,border-color .15s}
+.yp-site .conversations-panel .conversation-line:hover,.yp-site .conversations-panel .conversation-line.unread{background:var(--yp-tint);border-color:var(--yp-blue)}
+.yp-site .conversations-panel .conversation-text{min-width:0;overflow-wrap:anywhere}
+.yp-site .conversations-panel .conversation-line:focus-visible{outline:2px solid var(--yp-blue);outline-offset:3px}
+@media(max-width:600px){.yp-site .conversations-panel .conversation-line{padding:16px;gap:12px;flex-wrap:wrap}.yp-site .conversations-panel .conversation-text{flex:1;min-width:120px}.yp-site .conversations-panel .conversation-line>.small{margin-left:60px}}
+
+.yp-site .tabs + .form-panel{border-top:0;padding-top:8px}
