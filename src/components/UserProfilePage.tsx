@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import{UserName,ReviewText}from'./UserName.tsx';
 import { Avatar } from './Avatar.tsx';
 import{ProfileStats}from'./ProfileStats.tsx';
@@ -65,37 +66,37 @@ export function UserProfilePage({ client, userId, embedded=false, filter='all' }
       <div className="profile-identity">
         {profile && <Avatar client={client} userId={profile.user.id} name={profile.user.name || profile.user.login} className="avatar profile-avatar"/>}
         <div className="profile-identity-text">
-          <div className="eyebrow">ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ</div>
-          <h1>{profile ? <UserName client={client} userId={userId} name={name}/> : 'Профиль'}</h1>
-          {profile && <p className="muted profile-login">@{profile.user.login}{profile.relation === 'friend' ? ' · у вас в друзьях' : profile.relation === 'self' ? ' · это вы' : ''}</p>}
+          <div className="eyebrow">{tr("ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ")}</div>
+          <h1>{profile ? <UserName client={client} userId={userId} name={name}/> : tr('Профиль')}</h1>
+          {profile && <p className="muted profile-login">@{profile.user.login}{profile.relation === 'friend' ? tr(' · у вас в друзьях') : profile.relation === 'self' ? tr(' · это вы') : ''}</p>}
         </div>
       </div>
     </div></div>
     <ProfileStats counts={profile}/>
-    {profile && <div className="panel profile-actions" role="group" aria-label="Действия с профилем">
+    {profile && <div className="panel profile-actions" role="group" aria-label={tr("Действия с профилем")}>
       {profile.relation!=='self'&&<FriendshipControls client={client} userId={userId} friend={profile.relation==='friend'} onChanged={()=>{generation.current++;setProfile(null);setItems([]);setNext(null);setRevision(v=>v+1)}}/>}
       <FollowControls inline client={client} userId={userId} canFollow={profile.relation!=='self'} onChanged={()=>{generation.current++;setProfile(null);setItems([]);setNext(null);setRevision(v=>v+1)}}/>
-      {profile.relation === 'friend' && <a className="secondary" href={`?page=messages/${userId}`}>Написать сообщение</a>}
-      {profile.relation !== 'self' && <span className="profile-actions-end"><ReportButton inline client={client} kind="user" targetId={userId} label="Пожаловаться"/><BlockControl inline client={client} userId={userId} onBlocked={()=>{generation.current++;setProfile(null);setItems([]);setNext(null);setError('');location.hash='#/settings'}}/></span>}
+      {profile.relation === 'friend' && <a className="secondary" href={`?page=messages/${userId}`}>{tr("Написать сообщение")}</a>}
+      {profile.relation !== 'self' && <span className="profile-actions-end"><ReportButton inline client={client} kind="user" targetId={userId} label={tr("Пожаловаться")}/><BlockControl inline client={client} userId={userId} onBlocked={()=>{generation.current++;setProfile(null);setItems([]);setNext(null);setError('');location.hash='#/settings'}}/></span>}
     </div>}
     </>}
     {profile && !marksView && (!profile.ratings_visible || !profile.reviews_visible) && <p className="notice">
-      {!profile.ratings_visible && !profile.reviews_visible ? 'Пользователь скрыл оценки и рецензии от вас.' : !profile.ratings_visible ? 'Пользователь скрыл от вас свои оценки; видны только рецензии.' : 'Пользователь скрыл от вас свои рецензии; видны только оценки.'}
+      {!profile.ratings_visible && !profile.reviews_visible ? tr('Пользователь скрыл оценки и рецензии от вас.') : !profile.ratings_visible ? tr('Пользователь скрыл от вас свои оценки; видны только рецензии.') : tr('Пользователь скрыл от вас свои рецензии; видны только оценки.')}
     </p>}
-    {!embedded && profile && <div className="tabs" role="tablist" aria-label="Разделы профиля">{([['recommendations','Рекомендации'],['marks','Отметки']] as const).map(([key,label])=><button key={key} role="tab" aria-selected={view===key} className={view===key?'active':''} onClick={()=>setView(key)}>{label}</button>)}</div>}
-    {marksView ? <>{embedded && <div className="section-head"><h2>Мои отметки</h2></div>}{profile && <UserMarksList key={userId+':marks:'+revision} client={client} userId={userId} own={profile.relation==='self'} hidden={profile.library_videos===null}/>}</> : <>
-    <div className="section-head"><h2>{embedded?(filter==='ratings'?'Мои оценки видео':filter==='reviews'?'Мои отзывы':'Мои видео'):'Рекомендации'}</h2></div>
-    {loading && items.length === 0 && !error && <p className="muted" role="status">Загружаем профиль…</p>}
-    {error && <p className="notice" role="status">{error} {error.startsWith('Не удалось') && <button className="text-button" onClick={() => void loadPage(failedAfter)}>Повторить</button>}</p>}
-    {!loading && !error && profile && visible.length === 0 && !next && <p className="notice">{embedded?(filter==='ratings'?'Вы ещё не оценивали видео.':filter==='reviews'?'Вы ещё не написали рецензий.':'Пока нет оценок и рецензий.'):'Пока нет оценок и рецензий, которые вам видны.'}</p>}
+    {!embedded && profile && <div className="tabs" role="tablist" aria-label={tr("Разделы профиля")}>{([['recommendations','Рекомендации'],['marks','Отметки']] as const).map(([key,label])=><button key={key} role="tab" aria-selected={view===key} className={view===key?'active':''} onClick={()=>setView(key)}>{tr(label)}</button>)}</div>}
+    {marksView ? <>{embedded && <div className="section-head"><h2>{tr("Мои отметки")}</h2></div>}{profile && <UserMarksList key={userId+':marks:'+revision} client={client} userId={userId} own={profile.relation==='self'} hidden={profile.library_videos===null}/>}</> : <>
+    <div className="section-head"><h2>{embedded?(filter==='ratings'?tr('Мои оценки видео'):filter==='reviews'?tr('Мои отзывы'):tr('Мои видео')):tr('Рекомендации')}</h2></div>
+    {loading && items.length === 0 && !error && <p className="muted" role="status">{tr("Загружаем профиль…")}</p>}
+    {error && <p className="notice" role="status">{tr(error)} {error.startsWith('Не удалось') && <button className="text-button" onClick={() => void loadPage(failedAfter)}>{tr("Повторить")}</button>}</p>}
+    {!loading && !error && profile && visible.length === 0 && !next && <p className="notice">{embedded?(filter==='ratings'?tr('Вы ещё не оценивали видео.'):filter==='reviews'?tr('Вы ещё не написали рецензий.'):tr('Пока нет оценок и рецензий.')):tr('Пока нет оценок и рецензий, которые вам видны.')}</p>}
     <div className="recommendation-list">{visible.map(it => <article className="panel recommendation" key={it.video.id}>
       <a className="recommendation-poster" href={`?video=${it.video.youtube_video_id}`}><img src={it.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
       <div>
-        <a className="card-title" href={`?video=${it.video.youtube_video_id}`}>{it.video.title ?? 'Название пока неизвестно'}</a>
-        {it.video.channel && <p className="small muted">{it.video.channel.name ?? 'Канал без названия'}</p>}
-        <p className="small">{it.mark && <><span className={`mark-badge mark-${it.mark}`}>{MARK_LABELS[it.mark]}</span>{' '}</>}{it.rating !== null && <><span className="muted">Оценка{name&&<> <UserName client={client} userId={userId} name={name}/></>}: </span><b className="friend-score"><span className="rating-value">{it.rating}</span>/10</b></>}{it.rating !== null && ' · '}<span className="muted">{new Date(it.changed_at).toLocaleDateString('ru-RU')}</span></p>
+        <a className="card-title" href={`?video=${it.video.youtube_video_id}`}>{it.video.title ?? tr('Название пока неизвестно')}</a>
+        {it.video.channel && <p className="small muted">{it.video.channel.name ?? tr('Канал без названия')}</p>}
+        <p className="small">{it.mark && <><span className={`mark-badge mark-${it.mark}`}>{tr(MARK_LABELS[it.mark])}</span>{' '}</>}{it.rating !== null && <><span className="muted">{tr("Оценка")}{name&&<> <UserName client={client} userId={userId} name={name}/></>}: </span><b className="friend-score"><span className="rating-value">{it.rating}</span>/10</b></>}{it.rating !== null && ' · '}<span className="muted">{new Date(it.changed_at).toLocaleDateString(locale())}</span></p>
         {it.review !== null && <p className="own-review-text"><ReviewText client={client} userId={userId} text={it.review}/></p>}
-        {it.review_id && profile?.relation !== 'self' && <ReportButton client={client} kind="review" targetId={it.review_id} label="Пожаловаться на рецензию"/>}
+        {it.review_id && profile?.relation !== 'self' && <ReportButton client={client} kind="review" targetId={it.review_id} label={tr("Пожаловаться на рецензию")}/>}
       </div>
     </article>)}</div>
     <LoadMore cursor={next} loaded={items.length} busy={loading} error={!!error} onMore={()=>void loadMore()}/>

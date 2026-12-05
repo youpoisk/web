@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import React, { useEffect, useRef, useState } from 'react';
 import { ApiError, type ApiClient } from '../shared/api/client.ts';
 import { activeDevices, loadDevices, revokeDevice, revokeOtherDevices, type Device } from '../shared/auth/devices.ts';
@@ -50,22 +51,22 @@ export function SecuritySessions({ client, onLogout }: { client: Pick<ApiClient,
   }
   const visibleItems = activeDevices(items, now);
   return <section className="panel form-panel" aria-busy={loading || saving}>
-    <h2>Активные сессии</h2>
-    <p className="muted">Только действующие входы на сайте и в расширении. Завершённые и просроченные сессии не показываются. Новый вход на сайт автоматически завершает предыдущий web-вход. Сессии расширения независимы.</p>
-    <div className="actions"><button className="secondary" disabled={loading || saving} onClick={() => read(null)}>Обновить список</button><button className="secondary" disabled={loading || saving || error} onClick={() => { setMessage(''); setConfirm('others'); }}>Выйти на остальных устройствах</button></div>
-    {loading && <p role="status">Загружаем сессии…</p>}
-    {error && <p role="alert">Не удалось загрузить сессии. <button disabled={loading || saving} onClick={() => read(failedAfter)}>Повторить</button></p>}
-    {!loading && !error && !visibleItems.length && <p className="notice">Нет доступных сессий. Обновите список.</p>}
+    <h2>{tr("Активные сессии")}</h2>
+    <p className="muted">{tr("Только действующие входы на сайте и в расширении. Завершённые и просроченные сессии не показываются. Новый вход на сайт автоматически завершает предыдущий web-вход. Сессии расширения независимы.")}</p>
+    <div className="actions"><button className="secondary" disabled={loading || saving} onClick={() => read(null)}>{tr("Обновить список")}</button><button className="secondary" disabled={loading || saving || error} onClick={() => { setMessage(''); setConfirm('others'); }}>{tr("Выйти на остальных устройствах")}</button></div>
+    {loading && <p role="status">{tr("Загружаем сессии…")}</p>}
+    {error && <p role="alert">{tr("Не удалось загрузить сессии. ")}<button disabled={loading || saving} onClick={() => read(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!loading && !error && !visibleItems.length && <p className="notice">{tr("Нет доступных сессий. Обновите список.")}</p>}
     {visibleItems.map(it => <article className="review" key={it.id}>
-      <h3>{it.device_label || (it.client_type === 'web' ? 'Сайт' : 'Расширение')}{it.current ? ' · текущая сессия' : ''}</h3>
-      <p className="small muted">Активна · {it.client_type === 'web' ? 'Сайт' : 'Расширение'} · действует до {new Date(it.expires_at).toLocaleString('ru-RU')}</p>
-      {it.current ? <button className="secondary" disabled={loading || saving} onClick={onLogout}>Выйти на этом устройстве</button> : <button className="secondary" disabled={loading || saving || error} onClick={() => { setMessage(''); setConfirm({id: it.id, label: it.device_label || (it.client_type === 'web' ? 'Сайт' : 'Расширение')}); }}>Завершить сессию</button>}
+      <h3>{it.device_label || (it.client_type === 'web' ? tr('Сайт') : tr('Расширение'))}{it.current ? tr(' · текущая сессия') : ''}</h3>
+      <p className="small muted">{tr("Активна · ")}{it.client_type === 'web' ? tr('Сайт') : tr('Расширение')}{tr(" · действует до ")}{new Date(it.expires_at).toLocaleString(locale())}</p>
+      {it.current ? <button className="secondary" disabled={loading || saving} onClick={onLogout}>{tr("Выйти на этом устройстве")}</button> : <button className="secondary" disabled={loading || saving || error} onClick={() => { setMessage(''); setConfirm({id: it.id, label: it.device_label || (it.client_type === 'web' ? 'Сайт' : 'Расширение')}); }}>{tr("Завершить сессию")}</button>}
     </article>)}
-    {next && <button className="secondary" disabled={loading || saving} onClick={() => read(next)}>Показать ещё</button>}
-    {confirm && <div className="notice" role="group" aria-label="Подтверждение завершения сессий">
-      <p>{confirm === 'others' ? 'Завершить все остальные сессии, включая ещё не загруженные устройства? Текущая сессия останется активной.' : `Завершить сессию «${confirm.label}»? На этом устройстве потребуется новый вход.`}</p>
-      <div className="actions"><button className="primary" disabled={loading || saving} onClick={() => void revoke()}>Подтвердить завершение</button><button className="secondary" disabled={saving} onClick={() => setConfirm(null)}>Отмена</button></div>
+    {next && <button className="secondary" disabled={loading || saving} onClick={() => read(next)}>{tr("Показать ещё")}</button>}
+    {confirm && <div className="notice" role="group" aria-label={tr("Подтверждение завершения сессий")}>
+      <p>{confirm === 'others' ? tr('Завершить все остальные сессии, включая ещё не загруженные устройства? Текущая сессия останется активной.') : tr("Завершить сессию «{0}»? На этом устройстве потребуется новый вход.",{0:confirm.label})}</p>
+      <div className="actions"><button className="primary" disabled={loading || saving} onClick={() => void revoke()}>{tr("Подтвердить завершение")}</button><button className="secondary" disabled={saving} onClick={() => setConfirm(null)}>{tr("Отмена")}</button></div>
     </div>}
-    <p role="status">{message}</p>
+    <p role="status">{tr(message)}</p>
   </section>;
 }

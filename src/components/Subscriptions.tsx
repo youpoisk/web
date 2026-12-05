@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import{UserName}from'./UserName.tsx';
 import { PeopleSearch } from './FriendRequests.tsx';
 import { Avatar } from './Avatar.tsx';
@@ -44,18 +45,18 @@ export function SubscriptionsList({ client, direction, search = '' }: { search?:
   const searchTerm=search.trim(), visible=filterPeopleList(items,searchTerm);
   useEffect(()=>{if(searchTerm&&next&&!loading&&!error&&!saving)void loadMore();},[searchTerm,next,loading,error,saving]);
   return <section aria-busy={loading || saving}>
-    {searchTerm&&(loading||next!==null)&&!error&&<p className="muted" role="status">Ищем по всему списку…</p>}
-    {searchTerm&&!loading&&!error&&!next&&visible.length===0&&<p className="notice" role="status">По вашему запросу никого не найдено.</p>}
-    {loading && !items.length && !searchTerm && <p role="status">Загружаем {direction === 'following' ? 'подписки' : 'подписчиков'}…</p>}
-    {error && <p role="alert">Не удалось загрузить список. <button disabled={loading || saving} onClick={() => void load(failedAfter)}>Повторить</button></p>}
-    {!searchTerm && !loading && !error && !items.length && <p className="notice">{direction === 'following' ? 'Вы пока ни на кого не подписаны. Откройте профиль интересного автора и нажмите «Подписаться».' : 'У вас пока нет подписчиков.'}</p>}
+    {searchTerm&&(loading||next!==null)&&!error&&<p className="muted" role="status">{tr("Ищем по всему списку…")}</p>}
+    {searchTerm&&!loading&&!error&&!next&&visible.length===0&&<p className="notice" role="status">{tr("По вашему запросу никого не найдено.")}</p>}
+    {loading && !items.length && !searchTerm && <p role="status">{tr("Загружаем ")}{direction === 'following' ? tr('подписки') : tr('подписчиков')}…</p>}
+    {error && <p role="alert">{tr("Не удалось загрузить список. ")}<button disabled={loading || saving} onClick={() => void load(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!searchTerm && !loading && !error && !items.length && <p className="notice">{direction === 'following' ? tr('Вы пока ни на кого не подписаны. Откройте профиль интересного автора и нажмите «Подписаться».') : tr('У вас пока нет подписчиков.')}</p>}
     <div className="people-grid">{visible.map(it => <article className="panel person-card" key={it.user.id}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar person-avatar"/>
-      <h2><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></h2><p className="muted">@{it.user.login} · подписка с {new Date(it.since).toLocaleDateString('ru-RU')}</p>
-      <div className="actions person-card-actions"><a className="secondary" href={`?page=user/${it.user.id}`}>Открыть профиль</a>{direction === 'following' && <button className="secondary" disabled={loading || saving} onClick={() => void remove(it.user.id)}>Отписаться</button>}</div>
+      <h2><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></h2><p className="muted">@{it.user.login}{tr(" · подписка с ")}{new Date(it.since).toLocaleDateString(locale())}</p>
+      <div className="actions person-card-actions"><a className="secondary" href={`?page=user/${it.user.id}`}>{tr("Открыть профиль")}</a>{direction === 'following' && <button className="secondary" disabled={loading || saving} onClick={() => void remove(it.user.id)}>{tr("Отписаться")}</button>}</div>
     </article>)}</div>
-    {!searchTerm && next && <button className="secondary" disabled={loading || saving} onClick={() => void loadMore()}>Показать ещё</button>}
-    <p role="status">{message}</p>
+    {!searchTerm && next && <button className="secondary" disabled={loading || saving} onClick={() => void loadMore()}>{tr("Показать ещё")}</button>}
+    <p role="status">{tr(message)}</p>
   </section>;
 }
 
@@ -84,24 +85,24 @@ export function FollowControls({ client, userId, canFollow, onChanged, inline = 
     } finally { if (stamp === generation.current) { busy.current = false; setSaving(false); } }
   }
   if (inline) return <>
-    <p className="profile-meta muted" role="status" aria-busy={loading || saving}>{loading ? 'Загружаем подписки…' : relation ? (relation.followers_count === null ? 'Счётчики подписок скрыты настройками приватности.' : `Подписчики: ${relation.followers_count} · Подписки: ${relation.following_count}`) + (relation.followed_by ? ' · подписан на вас' : '') : ''}</p>
-    {error && <p className="profile-meta" role="alert">Не удалось загрузить подписки. <button className="text-button" disabled={loading || saving} onClick={() => void load()}>Повторить</button></p>}
-    {relation && canFollow && <button className={relation.following ? 'secondary' : 'primary'} aria-pressed={relation.following} disabled={loading || saving || error} onClick={() => void change()}>{relation.following ? 'Отписаться' : 'Подписаться'}</button>}
-    {message && <p className="profile-meta" role="status">{message}</p>}
+    <p className="profile-meta muted" role="status" aria-busy={loading || saving}>{loading ? tr('Загружаем подписки…') : relation ? (relation.followers_count === null ? tr('Счётчики подписок скрыты настройками приватности.') : tr("Подписчики: {0} · Подписки: {1}",{0:relation.followers_count,1:relation.following_count})) + (relation.followed_by ? tr(' · подписан на вас') : '') : ''}</p>
+    {error && <p className="profile-meta" role="alert">{tr("Не удалось загрузить подписки. ")}<button className="text-button" disabled={loading || saving} onClick={() => void load()}>{tr("Повторить")}</button></p>}
+    {relation && canFollow && <button className={relation.following ? 'secondary' : 'primary'} aria-pressed={relation.following} disabled={loading || saving || error} onClick={() => void change()}>{relation.following ? tr('Отписаться') : tr('Подписаться')}</button>}
+    {message && <p className="profile-meta" role="status">{tr(message)}</p>}
   </>;
   return <div className="panel" aria-busy={loading || saving}>
-    {loading && <p role="status">Загружаем подписки…</p>}
-    {error && <p role="alert">Не удалось загрузить подписки. <button disabled={loading || saving} onClick={() => void load()}>Повторить</button></p>}
+    {loading && <p role="status">{tr("Загружаем подписки…")}</p>}
+    {error && <p role="alert">{tr("Не удалось загрузить подписки. ")}<button disabled={loading || saving} onClick={() => void load()}>{tr("Повторить")}</button></p>}
     {relation && <>
-      <p>{relation.followers_count === null ? 'Счётчики подписок скрыты настройками приватности.' : `Подписчики: ${relation.followers_count} · Подписки: ${relation.following_count}`}</p>
-      {relation.followed_by && <p className="muted">Подписан на вас</p>}
-      {canFollow && <button className={relation.following ? 'secondary' : 'primary'} aria-pressed={relation.following} disabled={loading || saving || error} onClick={() => void change()}>{relation.following ? 'Отписаться' : 'Подписаться'}</button>}
+      <p>{relation.followers_count === null ? tr('Счётчики подписок скрыты настройками приватности.') : tr("Подписчики: {0} · Подписки: {1}",{0:relation.followers_count,1:relation.following_count})}</p>
+      {relation.followed_by && <p className="muted">{tr("Подписан на вас")}</p>}
+      {canFollow && <button className={relation.following ? 'secondary' : 'primary'} aria-pressed={relation.following} disabled={loading || saving || error} onClick={() => void change()}>{relation.following ? tr('Отписаться') : tr('Подписаться')}</button>}
     </>}
-    <p role="status">{message}</p>
+    <p role="status">{tr(message)}</p>
   </div>;
 }
 
 export function SubscriptionsPanel({client,view}:{client:Pick<ApiClient,'request'>;view:'all'|'following'|'followers'}){
  const [followingRevision,setFollowingRevision]=useState(0);
- return <><PeopleSearch client={client} onFollowingChanged={()=>setFollowingRevision(n=>n+1)}/>{view!=='followers'&&<section aria-label="Мои подписки"><h2>Мои подписки</h2><SubscriptionsList key={'following:'+followingRevision} client={client} direction="following"/></section>}{view!=='following'&&<section aria-label="Подписчики"><h2>Подписчики</h2><SubscriptionsList key="followers" client={client} direction="followers"/></section>}</>;
+ return <><PeopleSearch client={client} onFollowingChanged={()=>setFollowingRevision(n=>n+1)}/>{view!=='followers'&&<section aria-label={tr("Мои подписки")}><h2>{tr("Мои подписки")}</h2><SubscriptionsList key={'following:'+followingRevision} client={client} direction="following"/></section>}{view!=='following'&&<section aria-label={tr("Подписчики")}><h2>{tr("Подписчики")}</h2><SubscriptionsList key="followers" client={client} direction="followers"/></section>}</>;
 }

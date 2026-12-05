@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import React,{useEffect,useRef}from'react';
 import{watchMore}from'../shared/library/infinite.ts';
 
@@ -11,7 +12,7 @@ export function LoadMore({cursor,loaded,busy,error=false,onMore}:{cursor:string|
  },[cursor,loaded,busy,error]);
  if(!cursor)return null;
  return <div className="load-more" ref={target}>
-  {error&&<p role="status" className="muted">Не удалось загрузить следующую порцию. Повторите загрузку кнопкой.</p>}
-  <div className="actions"><button className="secondary" disabled={busy} onClick={()=>load.current()}>{busy?'Загружаем…':error?'Повторить загрузку':'Показать ещё'}</button></div>
+  {error&&<p role="status" className="muted">{tr("Не удалось загрузить следующую порцию. Повторите загрузку кнопкой.")}</p>}
+  <div className="actions"><button className="secondary" disabled={busy} onClick={()=>load.current()}>{busy?tr('Загружаем…'):error?tr('Повторить загрузку'):tr('Показать ещё')}</button></div>
  </div>;
 }

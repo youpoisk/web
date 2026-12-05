@@ -1,3 +1,4 @@
+import{locale,tr}from"../shared/i18n/language.ts";
 import{SystemConversationLink}from'./SystemMessages.tsx';
 import type{ResponseBody}from'../shared/api/client.ts';
 import{createChatPolling}from'../shared/library/chat-polling.ts';
@@ -9,7 +10,7 @@ import { ApiError, type ApiClient } from '../shared/api/client.ts';
 import { ReportButton } from './Moderation.tsx';
 import { MAX_MESSAGE_LENGTH, loadConversations, loadMessages, markConversationRead, mergeMessages, messageError, messageGap, sendMessage, NOTIFICATIONS_CHANGED, type Conversation, type Message } from '../shared/library/lists.ts';
 
-const when = (iso: string) => new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (iso: string) => new Date(iso).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const preview = (m: Message) => (m.mine ? 'Вы: ' : '') + (m.body ?? (m.video ? `видео «${m.video.title ?? m.video.youtube_video_id}»` : ''));
 
 
@@ -37,25 +38,25 @@ export function ConversationsList({ client }: { client: Pick<ApiClient, 'request
   const empty = !loading && !error && !items.length&&!system?.last_message;
   return <section className="panel conversations-panel" aria-busy={loading}>
     <div className="list-head">
-      <h2>Диалоги{(items.length > 0||system?.last_message) && <span className="list-count">{items.length+(system?.last_message?1:0)}{next ? '+' : ''}</span>}</h2>
-      <button className="secondary refresh-button" disabled={loading} onClick={() => void load(null)}><RefreshCw size={15} aria-hidden="true" className={loading ? 'spin' : undefined}/>Обновить</button>
+      <h2>{tr("Диалоги")}{(items.length > 0||system?.last_message) && <span className="list-count">{items.length+(system?.last_message?1:0)}{next ? '+' : ''}</span>}</h2>
+      <button className="secondary refresh-button" disabled={loading} onClick={() => void load(null)}><RefreshCw size={15} aria-hidden="true" className={loading ? 'spin' : undefined}/>{tr("Обновить")}</button>
     </div>
-    {loading && !items.length && <p className="muted list-status" role="status">Загружаем переписки…</p>}
-    {error && <p className="list-status" role="alert">Не удалось загрузить переписки. <button className="text-button" onClick={() => void load(failedAfter)}>Повторить</button></p>}
+    {loading && !items.length && <p className="muted list-status" role="status">{tr("Загружаем переписки…")}</p>}
+    {error && <p className="list-status" role="alert">{tr("Не удалось загрузить переписки. ")}<button className="text-button" onClick={() => void load(failedAfter)}>{tr("Повторить")}</button></p>}
     {empty && <div className="empty conversations-empty">
       <span className="empty-icon" aria-hidden="true"><MessageCircle size={28}/></span>
-      <h2>Переписок пока нет</h2>
-      <p>Писать можно только друзьям. Откройте профиль друга и нажмите «Написать сообщение», чтобы начать диалог.</p>
-      <a className="primary" href="?page=friends">Перейти к друзьям</a>
+      <h2>{tr("Переписок пока нет")}</h2>
+      <p>{tr("Писать можно только друзьям. Откройте профиль друга и нажмите «Написать сообщение», чтобы начать диалог.")}</p>
+      <a className="primary" href="?page=friends">{tr("Перейти к друзьям")}</a>
     </div>}
     {system&&<SystemConversationLink summary={system}/>}
     {items.map(it => <a className={`conversation-line${it.unread_count ? ' unread' : ''}`} key={it.id} href={`?page=messages/${it.user.id}`}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar small-avatar"/>
       <span className="conversation-text"><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong><span className="small muted"><bdi dir="auto">{preview(it.last_message)}</bdi></span></span>
       <span className="small muted">{when(it.last_message.created_at)}</span>
-      {it.unread_count > 0 && <span className="unread-badge"><span className="sr-only">Непрочитанных: </span>{it.unread_count}</span>}
+      {it.unread_count > 0 && <span className="unread-badge"><span className="sr-only">{tr("Непрочитанных: ")}</span>{it.unread_count}</span>}
     </a>)}
-    {next && <button className="secondary" disabled={loading} onClick={() => void load(next)}>Показать ещё</button>}
+    {next && <button className="secondary" disabled={loading} onClick={() => void load(next)}>{tr("Показать ещё")}</button>}
   </section>;
 }
 
@@ -140,27 +141,27 @@ export function ChatThread({ client, userId }: { client: Pick<ApiClient, 'reques
   const lastMine = [...items].reverse().find(m => m.mine);
   const title = user ? user.name || user.login : 'Переписка';
   return <section className="panel chat" aria-busy={loading} aria-labelledby="chat-title">
-    <div className="chat-head"><a href="?page=messages">← Все переписки</a><h2 id="chat-title">{user ? <a href={`?page=user/${userId}`}><UserName client={client} userId={userId} name={title}/> <span className="small muted">@{user.login}</span></a> : title}</h2></div>
-    {loading && <p role="status">Загружаем переписку…</p>}
-    {error && <p role="alert">{error} <button className="text-button" onClick={() => { setLoading(true); schedule.current?.refresh(); }}>Повторить</button></p>}
-    {older && <button className="secondary" disabled={olderLoading} onClick={() => void loadOlder()}>{olderLoading ? 'Загружаем…' : 'Показать ранние сообщения'}</button>}
-    {!loading && !error && !items.length && <p className="notice">Сообщений пока нет.</p>}
-    <ol className="messages-list" aria-label="Сообщения">
+    <div className="chat-head"><a href="?page=messages">{tr("← Все переписки")}</a><h2 id="chat-title">{user ? <a href={`?page=user/${userId}`}><UserName client={client} userId={userId} name={title}/> <span className="small muted">@{user.login}</span></a> : title}</h2></div>
+    {loading && <p role="status">{tr("Загружаем переписку…")}</p>}
+    {error && <p role="alert">{tr(error)} <button className="text-button" onClick={() => { setLoading(true); schedule.current?.refresh(); }}>{tr("Повторить")}</button></p>}
+    {older && <button className="secondary" disabled={olderLoading} onClick={() => void loadOlder()}>{olderLoading ? tr('Загружаем…') : tr('Показать ранние сообщения')}</button>}
+    {!loading && !error && !items.length && <p className="notice">{tr("Сообщений пока нет.")}</p>}
+    <ol className="messages-list" aria-label={tr("Сообщения")}>
       {items.map(m => <li className={`message${m.mine ? ' mine' : ''}`} key={m.seq}>
-        <span className="sr-only">{m.mine?'Вы':<UserName client={client} userId={userId} name={title}/>}:</span>
+        <span className="sr-only">{m.mine?tr('Вы'):<UserName client={client} userId={userId} name={title}/>}:</span>
         {m.body && <p><bdi dir="auto">{m.body}</bdi></p>}
         {m.video && <a href={`?video=${m.video.youtube_video_id}`}>▶ <bdi dir="auto">{m.video.title ?? m.video.youtube_video_id}</bdi></a>}
         {!m.mine && <ReportButton client={client} kind="message" targetId={m.id}/>}
-        <span className="small muted">{when(m.created_at)}{m === lastMine && otherRead >= m.seq ? ' · прочитано' : ''}</span>
+        <span className="small muted">{when(m.created_at)}{m === lastMine && otherRead >= m.seq ? tr(' · прочитано') : ''}</span>
       </li>)}
     </ol>
-    {user && !canSend && <p className="notice">Писать можно только друзьям. История переписки сохраняется.</p>}
+    {user && !canSend && <p className="notice">{tr("Писать можно только друзьям. История переписки сохраняется.")}</p>}
     {user && canSend && <form className="chat-compose" onSubmit={e => { e.preventDefault(); void send(); }}>
-      <label className="sr-only" htmlFor="chat-text">Сообщение</label>
-      <textarea id="chat-text" value={text} maxLength={MAX_MESSAGE_LENGTH} rows={3} placeholder="Сообщение" onChange={e => {setText(e.target.value);schedule.current?.activity()}}
+      <label className="sr-only" htmlFor="chat-text">{tr("Сообщение")}</label>
+      <textarea id="chat-text" value={text} maxLength={MAX_MESSAGE_LENGTH} rows={3} placeholder={tr("Сообщение")} onChange={e => {setText(e.target.value);schedule.current?.activity()}}
         onKeyDown={e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); void send(); } }}/>
-      <div className="actions"><span className="small muted">{[...text].length}/{MAX_MESSAGE_LENGTH} · Ctrl+Enter — отправить</span><button className="primary" type="submit" disabled={sending || !text.trim()}>{sending ? 'Отправляем…' : 'Отправить'}</button></div>
+      <div className="actions"><span className="small muted">{[...text].length}/{MAX_MESSAGE_LENGTH}{tr(" · Ctrl+Enter — отправить")}</span><button className="primary" type="submit" disabled={sending || !text.trim()}>{sending ? tr('Отправляем…') : tr('Отправить')}</button></div>
     </form>}
-    <p role="status" className="small">{notice}</p>
+    <p role="status" className="small">{tr(notice)}</p>
   </section>;
 }

@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import{UserName}from'./UserName.tsx';
 import { Avatar } from './Avatar.tsx';
 import React, { useEffect, useRef, useState } from 'react';
@@ -40,15 +41,15 @@ export function FriendRatingsPanel({ client, videoId }: { client: Pick<ApiClient
     try { await load(next); } finally { more.current = false; }
   }
   return <div className="panel friend-ratings" aria-busy={loading}>
-    <h3>Оценки друзей</h3>
-    {loading && items.length === 0 && <p className="small muted" role="status">Загружаем оценки друзей…</p>}
-    {error && <p className="small muted" role="status">Не удалось загрузить оценки друзей. <button className="text-button" onClick={() => void load(failedAfter)}>Повторить</button></p>}
-    {!loading && !error && items.length === 0 && <p className="small muted">Никто из друзей не оценил это видео</p>}
+    <h3>{tr("Оценки друзей")}</h3>
+    {loading && items.length === 0 && <p className="small muted" role="status">{tr("Загружаем оценки друзей…")}</p>}
+    {error && <p className="small muted" role="status">{tr("Не удалось загрузить оценки друзей. ")}<button className="text-button" onClick={() => void load(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!loading && !error && items.length === 0 && <p className="small muted">{tr("Никто из друзей не оценил это видео")}</p>}
     {items.map(it => <div className="person-line" key={it.user.id}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar small-avatar"/>
-      <div><a href={`?page=user/${it.user.id}`}><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong></a><p className="small muted">@{it.user.login} · {new Date(it.rated_at).toLocaleDateString('ru-RU')}</p></div>
+      <div><a href={`?page=user/${it.user.id}`}><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong></a><p className="small muted">@{it.user.login} · {new Date(it.rated_at).toLocaleDateString(locale())}</p></div>
       <b className="friend-score"><span className="rating-value">{it.rating}</span>/10</b>
     </div>)}
-    {next && <button className="text-button" disabled={loading} onClick={() => void loadMore()}>Показать ещё</button>}
+    {next && <button className="text-button" disabled={loading} onClick={() => void loadMore()}>{tr("Показать ещё")}</button>}
   </div>;
 }

@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import React, {useEffect, useRef, useState} from 'react';
 import {ApiError, type ApiClient} from '../shared/api/client.ts';
 import {loadRelationship, setFollowing} from '../shared/library/lists.ts';
@@ -21,5 +22,5 @@ export function SearchFollowButton({client,userId,onChanged}:{client:Pick<ApiCli
   }catch(e){if(stamp===generation.current)setError(e instanceof ApiError&&e.status===429?'Слишком много действий. Повторите позже.':'Не удалось изменить подписку. Повторите попытку.');}
   finally{if(stamp===generation.current){busy.current=false;setSaving(false);}}
  }
- return <div className="search-follow-control"><button className="secondary" disabled={saving||(following===null&&!error)} aria-pressed={following===true} aria-busy={saving} onClick={()=>void change()}>{following===null?(error?'Повторить':'Загружаем…'):following?'Отписаться':'Подписаться'}</button>{error&&<span className="small muted" role="status">{error}</span>}</div>;
+ return <div className="search-follow-control"><button className="secondary" disabled={saving||(following===null&&!error)} aria-pressed={following===true} aria-busy={saving} onClick={()=>void change()}>{following===null?(error?tr('Повторить'):tr('Загружаем…')):following?tr('Отписаться'):tr('Подписаться')}</button>{error&&<span className="small muted" role="status">{tr(error)}</span>}</div>;
 }

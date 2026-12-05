@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import{deferDeletion,DEFERRED_DELETE_MS}from'../shared/library/deletion.ts';
 import React,{useEffect,useRef,useState}from'react';
 import{LoaderCircle}from'lucide-react';
@@ -17,5 +18,5 @@ export function DeleteButton({onDelete,children,disabled=false,className='second
   return()=>{cancel();clearInterval(tick);};
  },[until]);
  function click(){if(pending.current){pending.current=false;setUntil(null);return;}if(disabled||busy)return;pending.current=true;setError(false);setRemaining(SECONDS);setUntil(Date.now()+DEFERRED_DELETE_MS);}
- return <><button type="button" className={className+' deferred-delete'} aria-label={until!==null?'Отменить удаление':label} disabled={busy||(disabled&&until===null)} onClick={click}>{(until!==null||busy)&&<LoaderCircle size={14} className="delete-spinner" aria-hidden="true"/>}{until!==null?`Отменить удаление · ${remaining}`:busy?'Удаляем…':children}</button>{error&&<span role="alert">Не удалось удалить. Повторите попытку.</span>}</>;
+ return <><button type="button" className={className+' deferred-delete'} aria-label={until!==null?tr('Отменить удаление'):tr(label)} disabled={busy||(disabled&&until===null)} onClick={click}>{(until!==null||busy)&&<LoaderCircle size={14} className="delete-spinner" aria-hidden="true"/>}{until!==null?tr("Отменить удаление · {0}",{0:remaining}):busy?tr('Удаляем…'):children}</button>{error&&<span role="alert">{tr("Не удалось удалить. Повторите попытку.")}</span>}</>;
 }

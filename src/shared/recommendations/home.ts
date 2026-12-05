@@ -1,3 +1,4 @@
+import{tr}from'../i18n/language.ts';
 import {toPublicCard,type PublicCard,type SearchSort} from '../library/lists.ts';
 import type {RecommendationVideo} from './model.ts';
 export type HomeVideo=PublicCard&{siteRecommended:boolean};
@@ -15,4 +16,4 @@ export function mergeHomeVideos(catalog:PublicCard[],recommended:RecommendationV
 export function nextHomeVisible(visible:number,loaded:number):number{return Math.min(visible,loaded)+12;}
 
 /** Presentation only: retain the stored title and all other video surfaces. */
-export function homeHeroTitle(title:string):string{return title.replace(/(^|[^\p{L}\p{N}_])#[\p{L}\p{N}_][\p{L}\p{N}\p{M}_]*/gu,'$1').replace(/\s+/g,' ').trim()||'Видео';}
+export function homeHeroTitle(title:string):string{return title.replace(/(^|[^\p{L}\p{N}_])#[\p{L}\p{N}_][\p{L}\p{N}\p{M}_]*/gu,'$1').replace(/\s+/g,' ').trim()||tr('Видео');}

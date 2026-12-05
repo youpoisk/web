@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import{VideoReviewEditorView}from'./VideoReviewEditorView.tsx';
 import{useUserStatus}from'./UserName.tsx';
 import{DeleteButton}from'./DeleteButton.tsx';
@@ -64,5 +65,5 @@ export function VideoReviewPanel({ client, writer, videoId, ownerId }: {
       if (stamp === generation.current) { busy.current = false; setSaving(false); }
     }
   }
-  return <VideoReviewEditorView draft={draft} length={length} saved={review?.text!=null} dirty={normalized!==(review?.text??'')} loading={loading} saving={saving} loadError={loadError||!review} status={ownerStatus===null?'pending':ownerStatus.blocked?'blocked':'ready'} message={message} onDraft={setDraft} onSave={()=>void write(normalized)} onReload={()=>void reload(review!==null)} deleteControl={review?.text!=null?<DeleteButton disabled={loading||saving||loadError} onDelete={()=>write(null)}>Удалить рецензию</DeleteButton>:null}/>;
+  return <VideoReviewEditorView draft={draft} length={length} saved={review?.text!=null} dirty={normalized!==(review?.text??'')} loading={loading} saving={saving} loadError={loadError||!review} status={ownerStatus===null?'pending':ownerStatus.blocked?'blocked':'ready'} message={message} onDraft={setDraft} onSave={()=>void write(normalized)} onReload={()=>void reload(review!==null)} deleteControl={review?.text!=null?<DeleteButton disabled={loading||saving||loadError} onDelete={()=>write(null)}>{tr("Удалить рецензию")}</DeleteButton>:null}/>;
 }

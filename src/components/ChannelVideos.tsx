@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import React, {useEffect,useRef,useState} from 'react';
 import type {ApiClient} from '../shared/api/client.ts';
 import {searchCatalog,type PublicCard} from '../shared/library/lists.ts';
@@ -26,9 +27,9 @@ export function ChannelVideos({client,channelId}:{client:Pick<ApiClient,'request
   return()=>{generation.current++;controller.current?.abort();};
  },[client,channelId]);
  return <section className="channel-videos" aria-labelledby="channel-videos-title" aria-busy={loading}>
-  <div className="section-head"><h2 id="channel-videos-title">Видео канала</h2></div>
-  {loading&&!items.length&&<p role="status" className="muted">Загружаем видео…</p>}
-  {!loading&&!error&&!items.length&&<p className="muted">Видео этого канала пока не добавлены в YouPoisk.</p>}
+  <div className="section-head"><h2 id="channel-videos-title">{tr("Видео канала")}</h2></div>
+  {loading&&!items.length&&<p role="status" className="muted">{tr("Загружаем видео…")}</p>}
+  {!loading&&!error&&!items.length&&<p className="muted">{tr("Видео этого канала пока не добавлены в YouPoisk.")}</p>}
   <div className="video-grid">{items.map(video=><HomeVideoCard key={video.id} video={{...video,siteRecommended:false}}/>)}</div>
   <LoadMore cursor={cursor??(error?'retry':null)} loaded={items.length} busy={loading} error={error} onMore={()=>void load(cursor)}/>
  </section>;

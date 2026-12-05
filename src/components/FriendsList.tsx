@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import{UserName}from'./UserName.tsx';
 import { Avatar } from './Avatar.tsx';
 import{DeleteButton}from'./DeleteButton.tsx';
@@ -69,18 +70,18 @@ export function FriendsList({ client, searchable = false }: { client: Pick<ApiCl
   useEffect(()=>{if(searchTerm && next && !loading && !error && busy===null)void load(next);},[searchTerm,next,loading,error,busy]);
   return <section aria-busy={loading}>
     {searchable && <PeopleListSearch value={searchText} onChange={setSearchText}/>}
-    {searchTerm && (loading || next!==null) && !error && <p className="muted" role="status">Ищем по всему списку…</p>}
-    {searchTerm && !loading && !error && !next && visible.length===0 && <p className="notice" role="status">По вашему запросу никого не найдено.</p>}
-    {loading && items.length === 0 && <p className="muted" role="status">Загружаем друзей…</p>}
-    {error && <p className="notice" role="status">Не удалось загрузить друзей. <button className="text-button" disabled={loading || busy!==null} onClick={() => void load(failedAfter)}>Повторить</button></p>}
-    {!searchTerm && !loading && !error && items.length === 0 && <p className="notice">У вас пока нет друзей в YouPoisk. Найдите людей во вкладке «Все».</p>}
-    {message && <p role="status" className="small">{message}</p>}
+    {searchTerm && (loading || next!==null) && !error && <p className="muted" role="status">{tr("Ищем по всему списку…")}</p>}
+    {searchTerm && !loading && !error && !next && visible.length===0 && <p className="notice" role="status">{tr("По вашему запросу никого не найдено.")}</p>}
+    {loading && items.length === 0 && <p className="muted" role="status">{tr("Загружаем друзей…")}</p>}
+    {error && <p className="notice" role="status">{tr("Не удалось загрузить друзей. ")}<button className="text-button" disabled={loading || busy!==null} onClick={() => void load(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!searchTerm && !loading && !error && items.length === 0 && <p className="notice">{tr("У вас пока нет друзей в YouPoisk. Найдите людей во вкладке «Все».")}</p>}
+    {message && <p role="status" className="small">{tr(message)}</p>}
     <div className="people-grid">{visible.map((it, i) => <div className="panel person-card" key={it.user.id}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className={`avatar person-avatar color${i % 3 + 1}`}/>
       <h2><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></h2>
-      <p className="muted">@{it.user.login} · друзья с {new Date(it.since).toLocaleDateString('ru-RU')}</p>
-      <div className="actions person-card-actions"><a className="secondary" href={`?page=user/${it.user.id}`}>Открыть профиль</a><DeleteButton className="secondary person-remove" disabled={busy !== null || loading} onDelete={() => remove(it)}>Удалить из друзей</DeleteButton></div>
+      <p className="muted">@{it.user.login}{tr(" · друзья с ")}{new Date(it.since).toLocaleDateString(locale())}</p>
+      <div className="actions person-card-actions"><a className="secondary" href={`?page=user/${it.user.id}`}>{tr("Открыть профиль")}</a><DeleteButton className="secondary person-remove" disabled={busy !== null || loading} onDelete={() => remove(it)}>{tr("Удалить из друзей")}</DeleteButton></div>
     </div>)}</div>
-    {!searchTerm && next && <div className="actions"><button className="secondary" disabled={loading} onClick={() => void loadMore()}>Показать ещё</button></div>}
+    {!searchTerm && next && <div className="actions"><button className="secondary" disabled={loading} onClick={() => void loadMore()}>{tr("Показать ещё")}</button></div>}
   </section>;
 }

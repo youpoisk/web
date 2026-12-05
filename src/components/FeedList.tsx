@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import{UserName,ReviewText}from'./UserName.tsx';
 import { Avatar } from './Avatar.tsx';
 import{LoadMore}from'./LoadMore.tsx';
@@ -10,11 +11,11 @@ function FeedAuthor({ item: it, client }: { item: FeedItem; client: Pick<ApiClie
   return <div className="feed-contribution">
     <div className="person-line">
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar small-avatar"/>
-      <div><a href={`?page=user/${it.user.id}`}><strong><bdi><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></bdi></strong></a><p className="muted small">{it.review !== null && it.rating !== null ? 'оценил и написал рецензию' : it.review !== null ? 'написал рецензию' : 'оценил видео'} · {new Date(it.changed_at).toLocaleDateString('ru-RU')}</p></div>
+      <div><a href={`?page=user/${it.user.id}`}><strong><bdi><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></bdi></strong></a><p className="muted small">{it.review !== null && it.rating !== null ? tr('оценил и написал рецензию') : it.review !== null ? tr('написал рецензию') : tr('оценил видео')} · {new Date(it.changed_at).toLocaleDateString(locale())}</p></div>
       {it.rating !== null && <b className="friend-score"><span className="rating-value">{it.rating}</span>/10</b>}
     </div>
     {it.review !== null && <p className="own-review-text" dir="auto"><ReviewText client={client} userId={it.user.id} text={it.review}/></p>}
-    {it.review_id && <ReportButton client={client} kind="review" targetId={it.review_id} label="Пожаловаться на рецензию"/>}
+    {it.review_id && <ReportButton client={client} kind="review" targetId={it.review_id} label={tr("Пожаловаться на рецензию")}/>}
   </div>;
 }
 
@@ -46,19 +47,19 @@ export function FeedList({ client }: { client: Pick<ApiClient, 'request'> }) {
   function read(after: string | null) { if (!reading.current) void load(after); }
   const groups = grouped ? groupFeedByVideo(items) : items.map(it => ({video: it.video, items: [it], changedAt: it.changed_at}));
   return <section aria-busy={loading}>
-    <div className="filters" role="group" aria-label="Вид рекомендаций">
-      <button className={!grouped ? 'selected' : ''} aria-pressed={!grouped} onClick={() => setGrouped(false)}>По авторам</button>
-      <button className={grouped ? 'selected' : ''} aria-pressed={grouped} onClick={() => setGrouped(true)}>По видео</button>
+    <div className="filters" role="group" aria-label={tr("Вид рекомендаций")}>
+      <button className={!grouped ? 'selected' : ''} aria-pressed={!grouped} onClick={() => setGrouped(false)}>{tr("По авторам")}</button>
+      <button className={grouped ? 'selected' : ''} aria-pressed={grouped} onClick={() => setGrouped(true)}>{tr("По видео")}</button>
     </div>
-    {loading && items.length === 0 && <p className="muted" role="status">Загружаем рекомендации…</p>}
-    {error && <p className="notice" role="status">Не удалось загрузить рекомендации. <button className="text-button" disabled={loading} onClick={() => read(failedAfter)}>Повторить</button></p>}
-    {!loading && !error && items.length === 0 && <p className="notice">У друзей и авторов, на которых вы подписаны, пока нет доступных оценок и рецензий.</p>}
+    {loading && items.length === 0 && <p className="muted" role="status">{tr("Загружаем рекомендации…")}</p>}
+    {error && <p className="notice" role="status">{tr("Не удалось загрузить рекомендации. ")}<button className="text-button" disabled={loading} onClick={() => read(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!loading && !error && items.length === 0 && <p className="notice">{tr("У друзей и авторов, на которых вы подписаны, пока нет доступных оценок и рецензий.")}</p>}
     {groups.map(group => <article className="panel feed-post recommendation" key={grouped ? 'video:'+group.video.id : 'author:'+group.items[0].user.id+':'+group.video.id}>
       <a className="recommendation-poster" href={`?video=${group.video.youtube_video_id}`}><img src={group.video.preview_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={e => { e.currentTarget.style.display = 'none'; }}/></a>
       <div>
-        <a className="card-title" href={`?video=${group.video.youtube_video_id}`}>{group.video.title ?? 'Название пока неизвестно'}</a>
-        {group.video.channel && <p className="small muted">{group.video.channel.name ?? 'Канал без названия'}</p>}
-        {grouped && <p className="small muted">Показано авторов: {group.items.length}</p>}
+        <a className="card-title" href={`?video=${group.video.youtube_video_id}`}>{group.video.title ?? tr('Название пока неизвестно')}</a>
+        {group.video.channel && <p className="small muted">{group.video.channel.name ?? tr('Канал без названия')}</p>}
+        {grouped && <p className="small muted">{tr("Показано авторов: ")}{group.items.length}</p>}
         {group.items.map(it => <FeedAuthor key={it.user.id} item={it} client={client}/>)}
       </div>
     </article>)}

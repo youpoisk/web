@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import{readRoute}from'../shared/public-routes.ts';
 import{createTabActivity}from'../shared/users/tab-activity.ts';
 import{schema_ActivityCounts}from'../shared/api/validators.js';
@@ -28,7 +29,7 @@ export function useNavigationCounts(client:Pick<ApiClient,'request'>|null,owner:
 }
 
 export function NavigationCount({count,label,showZero=false}:{count:number|undefined;label:string;showZero?:boolean}){
-  return count===undefined||(!showZero&&count<1)?null:<span className={'navigation-count'+(count===0?' zero':'')}><span aria-hidden="true">{count}</span><span className="sr-only">{label}: {count}</span></span>;
+  return count===undefined||(!showZero&&count<1)?null:<span className={'navigation-count'+(count===0?' zero':'')}><span aria-hidden="true">{count}</span><span className="sr-only">{tr(label)}: {count}</span></span>;
 }
 
 /** Matches backend auth.MaxNameRunes (NFC code points after trim). */
@@ -50,8 +51,8 @@ export function NameEditor({client,user,onSaved}:{client:Pick<ApiClient,'request
     finally{if(stamp===generation.current){busy.current=false;setSaving(false);}}
   }
   return <form onSubmit={e=>void save(e)} aria-busy={saving}>
-    <label>Имя пользователя<input value={name} onChange={e=>setName(e.target.value)} disabled={saving} maxLength={60} autoComplete="nickname"/></label>
-    <div className="actions"><span className={`small ${length>MAX_NAME_LENGTH?'over-limit':'muted'}`}>{length}/{MAX_NAME_LENGTH}</span><button className="secondary" type="submit" disabled={saving||length<1||length>MAX_NAME_LENGTH||normalized===user.name}>{saving?'Сохраняем…':'Сохранить имя'}</button></div>
-    <p role="status">{notice}</p>
+    <label>{tr("Имя пользователя")}<input value={name} onChange={e=>setName(e.target.value)} disabled={saving} maxLength={60} autoComplete="nickname"/></label>
+    <div className="actions"><span className={`small ${length>MAX_NAME_LENGTH?'over-limit':'muted'}`}>{length}/{MAX_NAME_LENGTH}</span><button className="secondary" type="submit" disabled={saving||length<1||length>MAX_NAME_LENGTH||normalized===user.name}>{saving?tr('Сохраняем…'):tr('Сохранить имя')}</button></div>
+    <p role="status">{tr(notice)}</p>
   </form>;
 }

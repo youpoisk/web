@@ -108,3 +108,11 @@ body:has(.yp-site dialog[open]){overflow:hidden}
  .yp-site .yp-header-actions>.yp-install .yp-install-panel{top:calc(100% - 4px);right:0;max-width:100%}
  .yp-site .topbar .yp-header-actions .guest-header{flex-basis:100%;width:100%;justify-content:flex-end}
 }
+
+/* Language is an interface preference; controls keep fixed room on narrow headers. */
+.yp-site .language-select{display:flex;align-items:center;flex:0 0 auto;margin:0}
+.yp-site .language-select select{width:112px;min-height:44px;margin:0;padding:8px 26px 8px 12px;border:1px solid var(--line,#d6e2e9);border-radius:12px;background:var(--bg-ffffff,#fff);color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.yp-site .language-select select:focus-visible{outline:2px solid #1da1f2;outline-offset:2px}
+@media(max-width:760px){.yp-site .language-select select{width:94px;padding-left:8px;font-size:12px}.yp-site .topbar{column-gap:8px}}
+@media(max-width:400px){.yp-site .topbar .header-brand{flex-basis:100%;justify-content:center}.yp-site .yp-header-actions>.yp-install{margin-left:auto}.yp-site .language-select{margin-left:0}}
+:root[data-theme="dark"] .yp-site .language-select select{background:#17242e;border-color:#34465a;color:#edf1f0}

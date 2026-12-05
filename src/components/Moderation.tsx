@@ -1,3 +1,4 @@
+import{locale,tr}from"../shared/i18n/language.ts";
 import{UserName}from'./UserName.tsx';
 import{ShieldCheck}from'lucide-react';
 import { authConfig } from '../shared/auth/runtime.ts';
@@ -5,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ApiError, type ApiClient } from '../shared/api/client.ts';
 import { REPORT_REASONS, createReport, loadAudit, loadStaffRole, loadReports, moderationError, reportError, resolveReport, type AdminReport, type AuditEntry, type ReportKind, type ReportReason } from '../shared/library/lists.ts';
 
-const when = (iso: string) => new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (iso: string) => new Date(iso).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 /** Inline report form. The server decides whether the target is reportable. */
 export function ReportButton({ client, kind, targetId, label = 'Пожаловаться', inline = false }: { client: Pick<ApiClient, 'request'>; kind: ReportKind; targetId: string; label?: string; inline?: boolean }) {
@@ -34,13 +35,13 @@ export function ReportButton({ client, kind, targetId, label = 'Пожалова
     finally { if (mounted.current) setSending(false); }
   }
   return <span className={inline ? 'report-control report-inline' : 'report-control'}>
-    {!open && !done && <button type="button" className={inline ? 'secondary' : 'text-button'} onClick={() => {setReason('spam');setOpen(true);}}>{label}</button>}
-    {open && <form className="report-form" aria-label="Жалоба" onSubmit={e => { e.preventDefault(); void submit(); }}>
-      <label>Причина<select value={reason} onChange={e => setReason(e.target.value as ReportReason|'avatar')}>{REPORT_REASONS.map(([value, text]) => <option key={value} value={value}>{text}</option>)}{kind==='user'&&avatarAvailable&&<option value="avatar">Неприемлемый аватар</option>}</select></label>
-      <label>Комментарий (необязательно)<textarea value={details} maxLength={500} rows={2} onChange={e => setDetails(e.target.value)}/></label>
-      <div className="actions"><button className="primary" type="submit" disabled={sending}>{sending ? 'Отправляем…' : 'Отправить жалобу'}</button><button className="secondary" type="button" disabled={sending} onClick={() => { setOpen(false); setNotice(''); }}>Отмена</button></div>
+    {!open && !done && <button type="button" className={inline ? 'secondary' : 'text-button'} onClick={() => {setReason('spam');setOpen(true);}}>{tr(label)}</button>}
+    {open && <form className="report-form" aria-label={tr("Жалоба")} onSubmit={e => { e.preventDefault(); void submit(); }}>
+      <label>{tr("Причина")}<select value={reason} onChange={e => setReason(e.target.value as ReportReason|'avatar')}>{REPORT_REASONS.map(([value, text]) => <option key={value} value={value}>{tr(text)}</option>)}{kind==='user'&&avatarAvailable&&<option value="avatar">{tr("Неприемлемый аватар")}</option>}</select></label>
+      <label>{tr("Комментарий (необязательно)")}<textarea value={details} maxLength={500} rows={2} onChange={e => setDetails(e.target.value)}/></label>
+      <div className="actions"><button className="primary" type="submit" disabled={sending}>{sending ? tr('Отправляем…') : tr('Отправить жалобу')}</button><button className="secondary" type="button" disabled={sending} onClick={() => { setOpen(false); setNotice(''); }}>{tr("Отмена")}</button></div>
     </form>}
-    <span className="small" role="status">{notice}</span>
+    <span className="small" role="status">{tr(notice)}</span>
   </span>;
 }
 
@@ -49,7 +50,7 @@ const STATUS_LABEL: Record<Status, string> = { open: 'Открытые', dismiss
 const REASON_LABEL = Object.fromEntries(REPORT_REASONS) as Record<string, string>;
 const KIND_LABEL: Record<string, string> = { user: 'Пользователь', review: 'Рецензия', channel_review:'Отзыв о канале',message: 'Сообщение',avatar:'Аватар' };
 const ACTION_LABEL: Record<string, string> = { remove_avatar:'Удалил аватар',dismiss: 'Отклонил жалобу', hide: 'Скрыл рецензию', suspend: 'Заблокировал аккаунт' };
-const person = (u: { id:string;login: string | null; status: string },client:Pick<ApiClient,'request'>) => <><a href={`?page=user/${u.id}`}><UserName client={client} userId={u.id} name={u.login ? '@' + u.login : 'удалённый аккаунт'}/></a>{u.status === 'disabled' ? ' (заблокирован)' : ''}</>;
+const person = (u: { id:string;login: string | null; status: string },client:Pick<ApiClient,'request'>) => <><a href={`?page=user/${u.id}`}><UserName client={client} userId={u.id} name={u.login ? '@' + u.login : 'удалённый аккаунт'}/></a>{u.status === 'disabled' ? tr(' (заблокирован)') : ''}</>;
 
 /** Staff page. Account-keyed by the parent; the server enforces the role. */
 export function ModerationPage({ client, role }: { client: Pick<ApiClient, 'request'>; role: 'admin' | 'moderator' }) {
@@ -94,37 +95,37 @@ export function ModerationPage({ client, role }: { client: Pick<ApiClient, 'requ
   }
   const views: Array<Status | 'audit'> = role === 'admin' ? ['open', 'dismissed', 'actioned', 'audit'] : ['open', 'dismissed', 'actioned'];
   return <section className="panel" aria-busy={loading}>
-    <div className="tabs" role="tablist">{views.map(v => <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'active' : ''} onClick={() => setView(v)}>{v === 'audit' ? 'Журнал' : STATUS_LABEL[v]}</button>)}</div>
-    <div className="actions"><button className="secondary" disabled={loading || saving} onClick={() => void load(null)}>Обновить</button></div>
-    {loading && <p role="status">Загружаем…</p>}
-    {error && <p role="alert">{error} <button className="text-button" onClick={() => void load(null)}>Повторить</button></p>}
-    {view !== 'audit' && !loading && !error && !items.length && <p className="notice">Жалоб нет.</p>}
-    {view === 'audit' && !loading && !error && !audit.length && <p className="notice">Журнал пуст.</p>}
+    <div className="tabs" role="tablist">{views.map(v => <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'active' : ''} onClick={() => setView(v)}>{v === 'audit' ? tr('Журнал') : tr(STATUS_LABEL[v])}</button>)}</div>
+    <div className="actions"><button className="secondary" disabled={loading || saving} onClick={() => void load(null)}>{tr("Обновить")}</button></div>
+    {loading && <p role="status">{tr("Загружаем…")}</p>}
+    {error && <p role="alert">{tr(error)} <button className="text-button" onClick={() => void load(null)}>{tr("Повторить")}</button></p>}
+    {view !== 'audit' && !loading && !error && !items.length && <p className="notice">{tr("Жалоб нет.")}</p>}
+    {view === 'audit' && !loading && !error && !audit.length && <p className="notice">{tr("Журнал пуст.")}</p>}
     {view !== 'audit' && items.map(r => <article className="review" key={r.id}>
-      <h3>{KIND_LABEL[r.target_kind]}: {person(r.target_user,client)}</h3>
-      <p className="small muted">Причина: {REASON_LABEL[r.reason] ?? r.reason} · от {person(r.reporter,client)} · {when(r.created_at)}</p>
+      <h3>{tr(KIND_LABEL[r.target_kind])}: {person(r.target_user,client)}</h3>
+      <p className="small muted">{tr("Причина: ")}{tr(REASON_LABEL[r.reason]) ?? r.reason}{tr(" · от ")}{person(r.reporter,client)} · {when(r.created_at)}</p>
       {r.details && <p><bdi dir="auto">«{r.details}»</bdi></p>}
-      {r.review && <blockquote><p className="small muted">Рецензия к видео «<bdi>{r.review.title ?? r.review.youtube_video_id}</bdi>»{r.review.moderation_status === 'hidden' ? ' · скрыта' : ''}</p>{r.review.text && <p><bdi dir="auto">{r.review.text}</bdi></p>}</blockquote>}
-      {r.channel_review&&<blockquote><p>{r.channel_review.name??'Канал'}</p><p>{r.channel_review.text??'Отзыв удалён'}</p></blockquote>}
-      {r.avatar && <p className="small muted">{r.avatar.available ? 'Аватар доступен для просмотра в панели администрирования /ap.' : 'Аватар уже заменён или удалён.'}</p>}
-      {r.message && <blockquote><p className="small muted">Сообщение от {when(r.message.created_at)}</p>{r.message.body && <p><bdi dir="auto">{r.message.body}</bdi></p>}{r.message.has_video && <p className="small muted">С приложенным видео</p>}</blockquote>}
+      {r.review && <blockquote><p className="small muted">{tr("Рецензия к видео «")}<bdi>{r.review.title ?? r.review.youtube_video_id}</bdi>»{r.review.moderation_status === 'hidden' ? tr(' · скрыта') : ''}</p>{r.review.text && <p><bdi dir="auto">{r.review.text}</bdi></p>}</blockquote>}
+      {r.channel_review&&<blockquote><p>{r.channel_review.name??tr('Канал')}</p><p>{r.channel_review.text??tr('Отзыв удалён')}</p></blockquote>}
+      {r.avatar && <p className="small muted">{r.avatar.available ? tr('Аватар доступен для просмотра в панели администрирования /ap.') : tr('Аватар уже заменён или удалён.')}</p>}
+      {r.message && <blockquote><p className="small muted">{tr("Сообщение от ")}{when(r.message.created_at)}</p>{r.message.body && <p><bdi dir="auto">{r.message.body}</bdi></p>}{r.message.has_video && <p className="small muted">{tr("С приложенным видео")}</p>}</blockquote>}
       {r.status === 'open' && <div className="actions">
-        {r.target_kind==='avatar' && r.avatar?.available && <button className="secondary" disabled={saving} onClick={()=>setConfirm({report:r,action:'remove_avatar'})}>Удалить аватар</button>}
-        <button className="secondary" disabled={saving} onClick={() => setConfirm({ report: r, action: 'dismiss' })}>Отклонить</button>
-        {(r.target_kind === 'review'||r.target_kind==='channel_review') && <button className="secondary" disabled={saving} onClick={() => setConfirm({ report: r, action: 'hide' })}>Скрыть рецензию</button>}
+        {r.target_kind==='avatar' && r.avatar?.available && <button className="secondary" disabled={saving} onClick={()=>setConfirm({report:r,action:'remove_avatar'})}>{tr("Удалить аватар")}</button>}
+        <button className="secondary" disabled={saving} onClick={() => setConfirm({ report: r, action: 'dismiss' })}>{tr("Отклонить")}</button>
+        {(r.target_kind === 'review'||r.target_kind==='channel_review') && <button className="secondary" disabled={saving} onClick={() => setConfirm({ report: r, action: 'hide' })}>{tr("Скрыть рецензию")}</button>}
       </div>}
-      {confirm?.report.id === r.id && <div className="notice" role="group" aria-label="Подтверждение решения">
-        <p>{confirm.action === 'remove_avatar' ? 'Удалить именно этот аватар? Заменённая картинка останется.' : confirm.action === 'hide' ? 'Скрыть эту рецензию от всех?' : 'Отклонить жалобу без мер?'}</p>
-        <div className="actions"><button className="primary" disabled={saving} onClick={() => void resolve()}>{saving ? 'Выполняем…' : 'Подтвердить'}</button><button className="secondary" disabled={saving} onClick={() => setConfirm(null)}>Отмена</button></div>
-        <p className="small" role="status">{saving ? 'Решение отправляется…' : ''}</p>
+      {confirm?.report.id === r.id && <div className="notice" role="group" aria-label={tr("Подтверждение решения")}>
+        <p>{confirm.action === 'remove_avatar' ? tr('Удалить именно этот аватар? Заменённая картинка останется.') : confirm.action === 'hide' ? tr('Скрыть эту рецензию от всех?') : tr('Отклонить жалобу без мер?')}</p>
+        <div className="actions"><button className="primary" disabled={saving} onClick={() => void resolve()}>{saving ? tr('Выполняем…') : tr('Подтвердить')}</button><button className="secondary" disabled={saving} onClick={() => setConfirm(null)}>{tr("Отмена")}</button></div>
+        <p className="small" role="status">{saving ? tr('Решение отправляется…') : ''}</p>
       </div>}
     </article>)}
     {view === 'audit' && audit.map(a => <article className="review" key={a.id}>
-      <p><strong>{person(a.actor,client)}</strong> — {ACTION_LABEL[a.action] ?? a.action}: {KIND_LABEL[a.target_kind]} {person(a.target_user,client)}</p>
+      <p><strong>{person(a.actor,client)}</strong> — {tr(ACTION_LABEL[a.action]) ?? a.action}: {tr(KIND_LABEL[a.target_kind])} {person(a.target_user,client)}</p>
       <p className="small muted">{when(a.created_at)}</p>
     </article>)}
-    {next && <button className="secondary" disabled={loading} onClick={() => void load(next)}>Показать ещё</button>}
-    <p role="status" className="small">{notice}</p>
+    {next && <button className="secondary" disabled={loading} onClick={() => void load(next)}>{tr("Показать ещё")}</button>}
+    <p role="status" className="small">{tr(notice)}</p>
   </section>;
 }
 
@@ -143,15 +144,15 @@ function useStaffRole(client: Pick<ApiClient, 'request'>): { role: 'admin' | 'mo
 /** #/moderation: the role is checked by the server on every call as well. */
 export function ModerationRoute({ client }: { client: Pick<ApiClient, 'request'> }) {
   const { role, loading, failed, retry } = useStaffRole(client);
-  if (loading) return <p className="muted" role="status">Проверяем доступ…</p>;
-  if (failed) return <p role="alert">Не удалось проверить доступ. <button className="text-button" onClick={retry}>Повторить</button></p>;
-  if (!role) return <p className="notice">Раздел доступен только модераторам.</p>;
+  if (loading) return <p className="muted" role="status">{tr("Проверяем доступ…")}</p>;
+  if (failed) return <p role="alert">{tr("Не удалось проверить доступ. ")}<button className="text-button" onClick={retry}>{tr("Повторить")}</button></p>;
+  if (!role) return <p className="notice">{tr("Раздел доступен только модераторам.")}</p>;
   return <ModerationPage client={client} role={role}/>;
 }
 
 /** Sidebar link shown only to staff. */
 export function StaffNavigationLink({role,href,active=false}:{role:'admin'|'moderator'|null;href:string;active?:boolean}){
- return role==='admin'||role==='moderator'?<a className={active?'staff-navigation-link active':'staff-navigation-link'} href={href}><ShieldCheck size={18}/>Администрирование</a>:null;
+ return role==='admin'||role==='moderator'?<a className={active?'staff-navigation-link active':'staff-navigation-link'} href={href}><ShieldCheck size={18}/>{tr("Администрирование")}</a>:null;
 }
 export function ModerationLink({ client, active }: { client: Pick<ApiClient, 'request'>; active: boolean }) {
  const {role}=useStaffRole(client);

@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import React, { useEffect, useRef, useState } from 'react';
 import { type ApiClient } from '../shared/api/client.ts';
 import { Shield } from 'lucide-react';
@@ -49,14 +50,14 @@ export function PrivacyPanel({ client }: { client: Pick<ApiClient, 'request'> })
     }
   }
   return <section className="panel form-panel" aria-busy={loading || saving}>
-    <h2><Shield size={20}/>Приватность</h2>
-    <p className="muted">По умолчанию всё открыто всем. Общий рейтинг видео учитывает любую оценку, но скрытые оценки и рецензии не показываются с вашим именем. «Друзья и подписчики» включает друзей и людей, подписанных на вас. Ваши «Рекомендации» в профиле и ленте друзей — это ваши оценки и рецензии, поэтому они подчиняются первым двум настройкам. Настройка друзей и подписок скрывает счётчики подписок в профиле. Настройка «Посмотрю позже» начнёт действовать, когда этот список станет доступен другим.</p>
-    {loading && !settings && <p className="muted" role="status">Загружаем настройки…</p>}
-    {settings && fields.map(([field, label]) => <label className="setting-row" key={field}>{label}
+    <h2><Shield size={20}/>{tr("Приватность")}</h2>
+    <p className="muted">{tr("По умолчанию всё открыто всем. Общий рейтинг видео учитывает любую оценку, но скрытые оценки и рецензии не показываются с вашим именем. «Друзья и подписчики» включает друзей и людей, подписанных на вас. Ваши «Рекомендации» в профиле и ленте друзей — это ваши оценки и рецензии, поэтому они подчиняются первым двум настройкам. Настройка друзей и подписок скрывает счётчики подписок в профиле. Настройка «Посмотрю позже» начнёт действовать, когда этот список станет доступен другим.")}</p>
+    {loading && !settings && <p className="muted" role="status">{tr("Загружаем настройки…")}</p>}
+    {settings && fields.map(([field, label]) => <label className="setting-row" key={field}>{tr(label)}
       <select value={settings[field]} disabled={saving || loading} onChange={e => void change(field, e.target.value as Audience)}>
-        {audiences.map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+        {audiences.map(([value, text]) => <option key={value} value={value}>{tr(text)}</option>)}
       </select>
     </label>)}
-    {message && <p role="status" className="small">{message} {loadFailed && <button className="text-button" onClick={() => { setMessage(''); void reload(); }}>Повторить</button>}</p>}
+    {message && <p role="status" className="small">{tr(message)} {loadFailed && <button className="text-button" onClick={() => { setMessage(''); void reload(); }}>{tr("Повторить")}</button>}</p>}
   </section>;
 }

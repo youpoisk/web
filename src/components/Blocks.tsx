@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import{invalidateAvatar}from'./Avatar.tsx';
 import{UserName}from'./UserName.tsx';
 import React, { useEffect, useRef, useState } from 'react';
@@ -47,19 +48,19 @@ export function BlocksPanel({ client }: { client: Client }) {
   }
   function read(after: string | null) { if (!busy.current && !reading.current) void load(after); }
   return <section className="panel form-panel" aria-busy={loading || saving}>
-    <h2>Заблокированные пользователи</h2>
-    <p className="muted">Блокировка скрывает профили и рекомендации друг от друга, удаляет дружбу, подписки и заявки. Общие рейтинги видео остаются публичными. Снятие вашей блокировки не отменяет блокировку со стороны другого пользователя.</p>
-    {loading && <p role="status">Загружаем список блокировок…</p>}
-    {error && <p role="alert">Не удалось загрузить список. <button disabled={loading || saving} onClick={() => read(failedAfter)}>Повторить</button></p>}
-    {!loading && !error && !items.length && <p className="notice">Вы никого не заблокировали.</p>}
+    <h2>{tr("Заблокированные пользователи")}</h2>
+    <p className="muted">{tr("Блокировка скрывает профили и рекомендации друг от друга, удаляет дружбу, подписки и заявки. Общие рейтинги видео остаются публичными. Снятие вашей блокировки не отменяет блокировку со стороны другого пользователя.")}</p>
+    {loading && <p role="status">{tr("Загружаем список блокировок…")}</p>}
+    {error && <p role="alert">{tr("Не удалось загрузить список. ")}<button disabled={loading || saving} onClick={() => read(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!loading && !error && !items.length && <p className="notice">{tr("Вы никого не заблокировали.")}</p>}
     {items.map(it => <article className="review" key={it.user.id}>
       <h3><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login||'Недоступный пользователь'}/></h3>
       {it.user.login && <p className="muted">@{it.user.login}</p>}
-      <p className="small muted">Заблокирован {new Date(it.since).toLocaleDateString('ru-RU')}</p>
-      <button className="secondary" disabled={loading || saving} onClick={() => void remove(it.user.id)}>Разблокировать</button>
+      <p className="small muted">{tr("Заблокирован ")}{new Date(it.since).toLocaleDateString(locale())}</p>
+      <button className="secondary" disabled={loading || saving} onClick={() => void remove(it.user.id)}>{tr("Разблокировать")}</button>
     </article>)}
-    {next && <button className="secondary" disabled={loading || saving} onClick={() => read(next)}>Показать ещё</button>}
-    <p role="status">{message}</p>
+    {next && <button className="secondary" disabled={loading || saving} onClick={() => read(next)}>{tr("Показать ещё")}</button>}
+    <p role="status">{tr(message)}</p>
   </section>;
 }
 
@@ -78,18 +79,18 @@ export function BlockControl({ client, userId, onBlocked, inline = false }: { cl
     finally { if (stamp === generation.current) { busy.current = false; setSaving(false); } }
   }
   if (inline) return <>
-    {!confirming ? <button className="secondary danger-button" onClick={() => setConfirming(true)}>Заблокировать</button> : <div className="profile-confirm" role="group" aria-label="Подтверждение блокировки" aria-busy={saving}>
-      <p>Заблокировать пользователя? Вы перестанете видеть профили и рекомендации друг друга. Дружба, обе подписки и заявки будут удалены. После разблокировки они автоматически не восстановятся.</p>
-      <div className="actions"><button className="primary" disabled={saving} onClick={() => void block()}>{saving ? 'Блокируем…' : 'Подтвердить блокировку'}</button><button className="secondary" disabled={saving} onClick={() => { setConfirming(false); setMessage(''); }}>Отмена</button></div>
+    {!confirming ? <button className="secondary danger-button" onClick={() => setConfirming(true)}>{tr("Заблокировать")}</button> : <div className="profile-confirm" role="group" aria-label={tr("Подтверждение блокировки")} aria-busy={saving}>
+      <p>{tr("Заблокировать пользователя? Вы перестанете видеть профили и рекомендации друг друга. Дружба, обе подписки и заявки будут удалены. После разблокировки они автоматически не восстановятся.")}</p>
+      <div className="actions"><button className="primary" disabled={saving} onClick={() => void block()}>{saving ? tr('Блокируем…') : tr('Подтвердить блокировку')}</button><button className="secondary" disabled={saving} onClick={() => { setConfirming(false); setMessage(''); }}>{tr("Отмена")}</button></div>
     </div>}
-    {message && <p className="profile-meta" role="status">{message} <a href="?page=settings">Управление блокировками в настройках</a></p>}
+    {message && <p className="profile-meta" role="status">{tr(message)} <a href="?page=settings">{tr("Управление блокировками в настройках")}</a></p>}
   </>;
   return <div className="panel" aria-busy={saving}>
-    {!confirming ? <button className="secondary" onClick={() => setConfirming(true)}>Заблокировать пользователя</button> : <>
-      <p>Заблокировать пользователя? Вы перестанете видеть профили и рекомендации друг друга. Дружба, обе подписки и заявки будут удалены. После разблокировки они автоматически не восстановятся.</p>
-      <div className="actions"><button className="primary" disabled={saving} onClick={() => void block()}>Подтвердить блокировку</button><button className="secondary" disabled={saving} onClick={() => { setConfirming(false); setMessage(''); }}>Отмена</button></div>
+    {!confirming ? <button className="secondary" onClick={() => setConfirming(true)}>{tr("Заблокировать пользователя")}</button> : <>
+      <p>{tr("Заблокировать пользователя? Вы перестанете видеть профили и рекомендации друг друга. Дружба, обе подписки и заявки будут удалены. После разблокировки они автоматически не восстановятся.")}</p>
+      <div className="actions"><button className="primary" disabled={saving} onClick={() => void block()}>{tr("Подтвердить блокировку")}</button><button className="secondary" disabled={saving} onClick={() => { setConfirming(false); setMessage(''); }}>{tr("Отмена")}</button></div>
     </>}
-    <p role="status">{message}</p>
-    {message && <a href="?page=settings">Управление блокировками в настройках</a>}
+    <p role="status">{tr(message)}</p>
+    {message && <a href="?page=settings">{tr("Управление блокировками в настройках")}</a>}
   </div>;
 }

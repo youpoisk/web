@@ -1,3 +1,4 @@
+import{tr,locale}from"../shared/i18n/language.ts";
 import {SearchFollowButton} from './SearchFollowButton.tsx';
 import{UserName}from'./UserName.tsx';
 import { Avatar } from './Avatar.tsx';
@@ -61,22 +62,22 @@ export function FriendRequestsList({ client, direction }: { client: Pick<ApiClie
   useEffect(()=>{if(searchTerm && next && !loading && !error && busy===null)void load(next);},[searchTerm,next,loading,error,busy]);
   return <section aria-busy={loading}>
     <PeopleListSearch value={searchText} onChange={setSearchText}/>
-    {searchTerm && (loading || next!==null) && !error && <p className="muted" role="status">Ищем по всему списку…</p>}
-    {searchTerm && !loading && !error && !next && visible.length===0 && <p className="notice" role="status">По вашему запросу никого не найдено.</p>}
-    {loading && items.length === 0 && <p className="muted" role="status">Загружаем заявки…</p>}
-    {error && <p className="notice" role="status">Не удалось загрузить заявки. <button className="text-button" disabled={loading || busy!==null} onClick={() => void load(failedAfter)}>Повторить</button></p>}
-    {!searchTerm && !loading && !error && items.length === 0 && <p className="notice">{direction === 'incoming' ? 'Новых заявок в друзья нет.' : 'Вы не отправляли заявок, которые ещё ждут ответа.'}</p>}
-    {message && <p role="status" className="small">{message}</p>}
+    {searchTerm && (loading || next!==null) && !error && <p className="muted" role="status">{tr("Ищем по всему списку…")}</p>}
+    {searchTerm && !loading && !error && !next && visible.length===0 && <p className="notice" role="status">{tr("По вашему запросу никого не найдено.")}</p>}
+    {loading && items.length === 0 && <p className="muted" role="status">{tr("Загружаем заявки…")}</p>}
+    {error && <p className="notice" role="status">{tr("Не удалось загрузить заявки. ")}<button className="text-button" disabled={loading || busy!==null} onClick={() => void load(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!searchTerm && !loading && !error && items.length === 0 && <p className="notice">{direction === 'incoming' ? tr('Новых заявок в друзья нет.') : tr('Вы не отправляли заявок, которые ещё ждут ответа.')}</p>}
+    {message && <p role="status" className="small">{tr(message)}</p>}
     <div className="people-grid">{visible.map((it, i) => <div className="panel person-card" key={it.id}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className={`avatar person-avatar color${i % 3 + 1}`}/>
       <h2><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></h2>
-      <p className="muted">@{it.user.login} · {direction === 'incoming' ? 'хочет добавить вас в друзья' : 'заявка отправлена'} {new Date(it.created_at).toLocaleDateString('ru-RU')}</p>
-      <a href={`?page=user/${it.user.id}`}>Открыть профиль</a>
+      <p className="muted">@{it.user.login} · {direction === 'incoming' ? tr('хочет добавить вас в друзья') : tr('заявка отправлена')} {new Date(it.created_at).toLocaleDateString(locale())}</p>
+      <a href={`?page=user/${it.user.id}`}>{tr("Открыть профиль")}</a>
       <div className="actions">{direction === 'incoming'
-        ? <><button className="primary" disabled={busy !== null || loading} onClick={() => void act(it, true)}>Принять</button><button className="secondary" disabled={busy !== null || loading} onClick={() => void act(it, false)}>Отклонить</button></>
-        : <button className="secondary" disabled={busy !== null || loading} onClick={() => void act(it, false)}>Отменить заявку</button>}</div>
+        ? <><button className="primary" disabled={busy !== null || loading} onClick={() => void act(it, true)}>{tr("Принять")}</button><button className="secondary" disabled={busy !== null || loading} onClick={() => void act(it, false)}>{tr("Отклонить")}</button></>
+        : <button className="secondary" disabled={busy !== null || loading} onClick={() => void act(it, false)}>{tr("Отменить заявку")}</button>}</div>
     </div>)}</div>
-    {!searchTerm && next && <div className="actions"><button className="secondary" disabled={loading} onClick={() => void load(next)}>Показать ещё</button></div>}
+    {!searchTerm && next && <div className="actions"><button className="secondary" disabled={loading} onClick={() => void load(next)}>{tr("Показать ещё")}</button></div>}
   </section>;
 }
 
@@ -121,15 +122,15 @@ export function PeopleSearch({ client, onFollowingChanged }: { client: Pick<ApiC
   }
   const status: Record<Person['relation'], string> = { self: 'Это вы', friend: 'У вас в друзьях', incoming: 'Ждёт вашего ответа во вкладке «Заявки»', outgoing: 'Заявка отправлена', none: '' };
   return <section className="panel">
-    <h2>Найти людей</h2>
-    <input aria-label="Поиск людей по логину или имени" placeholder={peopleSearchPlaceholder} value={text} maxLength={60} onChange={e => setText(e.target.value)}/>
-    {loading && <p className="small muted" role="status">Ищем…</p>}
-    {error && <p className="small" role="status">{error}</p>}
-    {items && !loading && items.length === 0 && <p className="small muted">Никого не нашли.</p>}
+    <h2>{tr("Найти людей")}</h2>
+    <input aria-label={tr("Поиск людей по логину или имени")} placeholder={peopleSearchPlaceholder} value={text} maxLength={60} onChange={e => setText(e.target.value)}/>
+    {loading && <p className="small muted" role="status">{tr("Ищем…")}</p>}
+    {error && <p className="small" role="status">{tr(error)}</p>}
+    {items && !loading && items.length === 0 && <p className="small muted">{tr("Никого не нашли.")}</p>}
     {items && items.map(it => <div className="person-line" key={it.user.id}>
       <Avatar client={client} userId={it.user.id} name={it.user.name||it.user.login} className="avatar small-avatar"/>
-      <div><a href={`?page=user/${it.user.id}`}><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong></a><p className="small muted">@{it.user.login}{status[it.relation] ? ' · ' + status[it.relation] : ''}</p></div>
-      <div className="people-search-actions">{it.relation === 'none' && <button className="secondary" disabled={busy !== null || loading} onClick={() => void send(it)}>Добавить в друзья</button>}{it.relation !== 'self' && <SearchFollowButton client={client} userId={it.user.id} onChanged={onFollowingChanged}/>}</div>
+      <div><a href={`?page=user/${it.user.id}`}><strong><UserName client={client} userId={it.user.id} name={it.user.name||it.user.login}/></strong></a><p className="small muted">@{it.user.login}{status[it.relation] ? ' · ' + tr(status[it.relation]) : ''}</p></div>
+      <div className="people-search-actions">{it.relation === 'none' && <button className="secondary" disabled={busy !== null || loading} onClick={() => void send(it)}>{tr("Добавить в друзья")}</button>}{it.relation !== 'self' && <SearchFollowButton client={client} userId={it.user.id} onChanged={onFollowingChanged}/>}</div>
     </div>)}
   </section>;
 }

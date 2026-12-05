@@ -1,3 +1,4 @@
+import{tr}from'../i18n/language.ts';
 import { ApiError, type ApiClient } from '../api/client.ts';
 import type { components } from '../api/schema';
 
@@ -6,10 +7,12 @@ export type ListItem = components['schemas']['VideoListItem'];
 export type ListPage = { items: ListItem[]; next: string | null };
 /** Card shape used by the site's existing video grid. */
 export type ListCard = {
-  id: string; title: string; channel: string; handle: string; channelId: string; channelUuid: string; durationSeconds: number; duration: string;
+  id: string; title: string; titleMissing?: boolean; channel: string; handle: string; channelId: string; channelUuid: string; durationSeconds: number; duration: string;
   hashtags: readonly string[]; source: string; channelSource: string; checkedAt: string; color: string; tag: string; rating: number;
   myRating: number | null; later: boolean; hasReview: boolean; uuid: string; revision: number;
 };
+/** Translate the placeholder only; an actual video title is always preserved. */
+export function displayVideoTitle(card:Pick<ListCard,'title'|'titleMissing'>):string{return card.titleMissing?tr('Название пока неизвестно'):card.title}
 export type VideoState = components['schemas']['VideoState'];
 
 const operations = { library: 'listLibrary', watchlist: 'listWatchlist', ratings: 'listRatings' } as const;
@@ -57,6 +60,7 @@ export function toCard(item: ListItem): ListCard {
   return {
     id: item.youtube_video_id,
     title: item.title ?? 'Название пока неизвестно',
+    titleMissing: item.title === null,
     channel: item.channel?.name ?? '',
     handle: '',
     channelId: item.channel?.youtube_channel_id ?? '',
@@ -296,6 +300,7 @@ export function toPublicCard(item: VideoCard): PublicCard {
   return {
     id: item.youtube_video_id,
     title: item.title ?? 'Название пока неизвестно',
+    titleMissing: item.title === null,
     channel: item.channel?.name ?? '',
     handle: '',
     channelId: item.channel?.youtube_channel_id ?? '',
@@ -437,9 +442,9 @@ export async function markAllNotificationsRead(client: Pick<ApiClient, 'request'
 }
 const who = (n: NotificationItem) => n.actor.name || n.actor.login;
 export function notificationText(n: NotificationItem): string {
-  if (n.kind === 'friend_request') return n.request_status === 'pending' ? `${who(n)} хочет добавить вас в друзья` : `${who(n)} отправлял(а) заявку в друзья — она уже неактуальна`;
-  if (n.kind === 'friend_accepted') return `${who(n)} принял(а) вашу заявку в друзья`;
-  return n.count > 1 ? `${who(n)}: новых сообщений — ${n.count}` : `Сообщение от ${who(n)}`;
+  if (n.kind === 'friend_request') return n.request_status === 'pending' ? tr('{name} хочет добавить вас в друзья',{name:who(n)}) : tr('{name} отправлял(а) заявку в друзья — она уже неактуальна',{name:who(n)});
+  if (n.kind === 'friend_accepted') return tr('{name} принял(а) вашу заявку в друзья',{name:who(n)});
+  return n.count > 1 ? tr('{name}: новых сообщений — {count}',{name:who(n),count:n.count}) : tr('Сообщение от {name}',{name:who(n)});
 }
 /** Hash route and tab for a notification. */
 export function notificationTarget(n: NotificationItem): { route: string; tab?: string } {

@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import {ChannelVideos} from './ChannelVideos.tsx';
 import{ChannelReviews}from'./ChannelReviews.tsx';
 import{DeleteButton}from'./DeleteButton.tsx';
@@ -73,21 +74,21 @@ export function ChannelPage({ publicClient, client, writer, channelId,ownerId=nu
     }
   }
   return <section className="channel-page" aria-busy={loading || saving}>
-    <header className="channel-page-heading"><div><div className="eyebrow">СТРАНИЦА КАНАЛА</div><h1>{card?.name ?? 'Канал YouPoisk'}</h1>{card?.url&&<a className="secondary" href={card.url} target="_blank" rel="noreferrer">Открыть канал на YouTube ↗</a>}</div>{card&&<div className="yp-channel-score"><span>Оценка канала</span><strong>{card.rating.average ?? '—'}<small> / 10</small></strong><span>{card.rating.count ? `Оценок в YouPoisk: ${card.rating.count}` : 'Пока нет оценок'}</span></div>}</header>
-    {loading && <p role="status">Загружаем канал…</p>}
-    {error && <p role="alert">{error}</p>}
+    <header className="channel-page-heading"><div><div className="eyebrow">{tr("СТРАНИЦА КАНАЛА")}</div><h1>{card?.name ?? tr('Канал YouPoisk')}</h1>{card?.url&&<a className="secondary" href={card.url} target="_blank" rel="noreferrer">{tr("Открыть канал на YouTube ↗")}</a>}</div>{card&&<div className="yp-channel-score"><span>{tr("Оценка канала")}</span><strong>{card.rating.average ?? '—'}<small> / 10</small></strong><span>{card.rating.count ? tr("Оценок в YouPoisk: {0}",{0:card.rating.count}) : tr('Пока нет оценок')}</span></div>}</header>
+    {loading && <p role="status">{tr("Загружаем канал…")}</p>}
+    {error && <p role="alert">{tr(error)}</p>}
     {card && <>
-      {!card.identity_verified ? <p className="notice">Идентичность канала пока не подтверждена. Откройте одно из видео ниже и нажмите «Подтвердить канал». После проверки через YouTube станет доступна оценка.</p>
+      {!card.identity_verified ? <p className="notice">{tr("Идентичность канала пока не подтверждена. Откройте одно из видео ниже и нажмите «Подтвердить канал». После проверки через YouTube станет доступна оценка.")}</p>
         : client && writer ? <div className="panel">
-          <h2>Ваша оценка канала</h2>
+          <h2>{tr("Ваша оценка канала")}</h2>
           <div className="score-row">{Array.from({ length: 10 }, (_, i) => <button key={i} aria-pressed={own?.rating === i + 1} className={own?.rating === i + 1 ? 'chosen' : ''} disabled={loading || saving || !own} onClick={() => void rate(i + 1)}>{i + 1}</button>)}</div>
-          {own?.rating != null && <DeleteButton className="text-button" disabled={loading || saving} onDelete={() => rate(null)}>Удалить оценку канала</DeleteButton>}
-        </div> : <p>Войдите, чтобы оценить канал.</p>}
+          {own?.rating != null && <DeleteButton className="text-button" disabled={loading || saving} onDelete={() => rate(null)}>{tr("Удалить оценку канала")}</DeleteButton>}
+        </div> : <p>{tr("Войдите, чтобы оценить канал.")}</p>}
       <ChannelVideos key={channelId} client={publicClient} channelId={channelId}/>
       {(card.identity_verified||!client)&&<ChannelReviews key={channelId} client={client} channelId={channelId} ownerId={ownerId}/>}
     </>}
-    <div className="actions channel-page-actions"><button className="secondary" disabled={loading || saving} onClick={() => { if (busy.current || loading) return; setMessage(''); void refresh(); }}>Обновить данные</button><a className="secondary" href="./">Вернуться к видео</a></div>
-    {message && <p role="status">{message}</p>}
+    <div className="actions channel-page-actions"><button className="secondary" disabled={loading || saving} onClick={() => { if (busy.current || loading) return; setMessage(''); void refresh(); }}>{tr("Обновить данные")}</button><a className="secondary" href="./">{tr("Вернуться к видео")}</a></div>
+    {message && <p role="status">{tr(message)}</p>}
   </section>;
 }
 

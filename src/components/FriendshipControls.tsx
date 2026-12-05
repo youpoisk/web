@@ -1,3 +1,4 @@
+import{tr}from"../shared/i18n/language.ts";
 import{DeleteButton}from'./DeleteButton.tsx';
 import React,{useEffect,useRef,useState}from'react';
 import type{ApiClient}from'../shared/api/client.ts';
@@ -38,9 +39,9 @@ export function FriendshipControls({client,userId,friend,onChanged}:{client:Pick
   finally{if(stamp===generation.current){busy.current=false;setSaving(false);}}
  }
  return <div className="profile-friendship" aria-busy={loading||saving}>
-  {error?<p role="status">{error} <button className="text-button" disabled={saving} onClick={()=>setRevision(v=>v+1)}>Повторить</button></p>:loading?<span className="muted">Проверяем дружбу…</span>:<>
-   {pending?.direction==='incoming'&&<button className="primary" disabled={saving} onClick={()=>void act(true)}>Принять заявку</button>}
-   {friend?<DeleteButton disabled={saving} onDelete={()=>act()}>Удалить из друзей</DeleteButton>:<button className="secondary" disabled={saving} onClick={()=>void act()}>{pending?.direction==='incoming'?'Отклонить заявку':pending?'Отменить заявку':'Добавить в друзья'}</button>}
+  {error?<p role="status">{tr(error)} <button className="text-button" disabled={saving} onClick={()=>setRevision(v=>v+1)}>{tr("Повторить")}</button></p>:loading?<span className="muted">{tr("Проверяем дружбу…")}</span>:<>
+   {pending?.direction==='incoming'&&<button className="primary" disabled={saving} onClick={()=>void act(true)}>{tr("Принять заявку")}</button>}
+   {friend?<DeleteButton disabled={saving} onDelete={()=>act()}>{tr("Удалить из друзей")}</DeleteButton>:<button className="secondary" disabled={saving} onClick={()=>void act()}>{pending?.direction==='incoming'?tr('Отклонить заявку'):pending?tr('Отменить заявку'):tr('Добавить в друзья')}</button>}
   </>}
  </div>;
 }

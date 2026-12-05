@@ -1,14 +1,15 @@
+import{locale,tr}from"../shared/i18n/language.ts";
 import{UserName}from'./UserName.tsx';
 import { Avatar } from './Avatar.tsx';
 import React, { useEffect, useRef, useState } from 'react';
 import type { ApiClient } from '../shared/api/client.ts';
 import { NOTIFICATIONS_CHANGED, loadNotifications, markAllNotificationsRead, markNotificationRead, notificationTarget, notificationText, type NotificationItem } from '../shared/library/lists.ts';
 
-const when = (iso: string) => new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const when = (iso: string) => new Date(iso).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const changed = () => window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED));
 
 /** Counter is owned by the shared minute activity poll; no extra HTTP loop. */
-export function NotificationBadge({count=0}:{count?:number}){return count>0?<><i className="notification-dot" aria-hidden="true"/><span className="sr-only">, непрочитанных: {count}</span></>:null;}
+export function NotificationBadge({count=0}:{count?:number}){return count>0?<><i className="notification-dot" aria-hidden="true"/><span className="sr-only">{tr(", непрочитанных: ")}{count}</span></>:null;}
 
 /** Account-keyed by the parent. Late responses after unmount are dropped. */
 export function NotificationsList({ client, open }: { client: Pick<ApiClient, 'request'>; open: (route: string, tab?: string) => void }) {
@@ -53,19 +54,19 @@ export function NotificationsList({ client, open }: { client: Pick<ApiClient, 'r
   }
   const unread = items.some(x => !x.read);
   return <section className="panel notifications-panel" aria-busy={loading}>
-    <div className="actions"><button className="secondary" disabled={loading} onClick={() => void load(null)}>Обновить</button>{unread && <button className="secondary" onClick={() => void readAll()}>Отметить все прочитанными</button>}</div>
-    {loading && !items.length && <p role="status">Загружаем уведомления…</p>}
-    {error && <p role="alert">Не удалось загрузить уведомления. <button className="text-button" onClick={() => void load(failedAfter)}>Повторить</button></p>}
-    {!loading && !error && !items.length && <p className="notice">Уведомлений пока нет. Здесь появятся заявки в друзья и новые сообщения.</p>}
+    <div className="actions"><button className="secondary" disabled={loading} onClick={() => void load(null)}>{tr("Обновить")}</button>{unread && <button className="secondary" onClick={() => void readAll()}>{tr("Отметить все прочитанными")}</button>}</div>
+    {loading && !items.length && <p role="status">{tr("Загружаем уведомления…")}</p>}
+    {error && <p role="alert">{tr("Не удалось загрузить уведомления. ")}<button className="text-button" onClick={() => void load(failedAfter)}>{tr("Повторить")}</button></p>}
+    {!loading && !error && !items.length && <p className="notice">{tr("Уведомлений пока нет. Здесь появятся заявки в друзья и новые сообщения.")}</p>}
     {items.length>0&&<ul className="notification-list">
       {items.map(n => <li key={n.id} className={n.read ? 'notification' : 'notification unread'}>
         <button className="notification-button" onClick={() => void follow(n)}>
           <Avatar client={client} userId={n.actor.id} name={n.actor.name || n.actor.login} className="avatar small-avatar"/>
-          <span className="notification-text"><span>{!n.read && <span className="sr-only">Новое: </span>}<bdi dir="auto">{(()=>{const name=n.actor.name||n.actor.login;const text=notificationText(n);const at=text.indexOf(name);return at<0?text:<>{text.slice(0,at)}<UserName client={client} userId={n.actor.id} name={name}/>{text.slice(at+name.length)}</>})()}</bdi></span><span className="small muted">{when(n.occurred_at)}</span></span>
+          <span className="notification-text"><span>{!n.read && <span className="sr-only">{tr("Новое: ")}</span>}<bdi dir="auto">{(()=>{const name=n.actor.name||n.actor.login;const text=notificationText(n);const at=text.indexOf(name);return at<0?text:<>{text.slice(0,at)}<UserName client={client} userId={n.actor.id} name={name}/>{text.slice(at+name.length)}</>})()}</bdi></span><span className="small muted">{when(n.occurred_at)}</span></span>
         </button>
       </li>)}
     </ul>}
-    {next && <button className="secondary" disabled={loading} onClick={() => void load(next)}>Показать ещё</button>}
-    {notice&&<p role="status" className="small">{notice}</p>}
+    {next && <button className="secondary" disabled={loading} onClick={() => void load(next)}>{tr("Показать ещё")}</button>}
+    {notice&&<p role="status" className="small">{tr(notice)}</p>}
   </section>;
 }
